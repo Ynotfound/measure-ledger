@@ -1,0 +1,19 @@
+cell,zone,quarter,indicator,reading,uom,flag
+T1:A01,N-01,2025-Q1,mean_power,０．５０,MW,P
+T1:A02," N-01 ",2025-Q1,load,5e2,kW,P
+T1:A03,S-02,2025-Q1,load,620 kW,,W
+T1:A04,S-02,2025-Q1,load,0.62,MW,P
+T1:A05,W-03,2025-Q1,load,40.041,kW,P
+T1:A06,W-03,2025-Q1,load,40.042,kW,P
+T1:A07,E-04,2025-Q1,load,0,kW,P
+T1:A08,E-05,2025-Q1,load,-999,kW,P
+T1:A09,E-06,2025-Q1,load,ND,kW,P
+T1:A10,E-07,2025-Q1,load,<0.5,kW,P
+T1:A11,E-08,2025-Q1,load,1.2,kWh,P
+T1:B01,N-01,2025-Q1,utilization,23.5,%,P
+T1:B02,S-02,2025-Q1,utilization,0.25,1,P
+T1:B03,W-03,2025-Q1,utilization,108,%,P
+T1:B04,E-04,2025-Q1,utilization,—,%,P
+T1:B05,E-05,2025-Q1,load,80,kW,X
+T2:A01,N-01,2025-Q2,load,12,MW,P
+T2:B02,E-06,2025-Q2,utilization,?,%,P

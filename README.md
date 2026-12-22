@@ -1,2 +1,44 @@
-# measure-ledger
-An offline AI skill for cleaning published tables. Trace each measurement to its source, check units and reconcile every row with Python.
+# Measure Ledger
+
+**先换算，再判重，最后舍入。** 一个给 AI 助手用的科研表格清洗 Skill，附带可以单独运行的离线 Python 工具。拿到汇总表、数据字典和质控规则后，它把每项结果连接到原始单元格，让你能从清洗表往回检查。
+
+[使用说明](skills/measure-ledger/SKILL.md) · [自造数据](skills/measure-ledger/assets/grid.csv) · [字段规则](skills/measure-ledger/references/rules.md) · [跨表示例](skills/measure-ledger/references/mapping.md) · [English](README.en.md)
+
+| 原表中的两条记录 | 规范化后 | 程序怎么决定 |
+| --- | --- | --- |
+| `０．５０ MW` 和 `5e2 kW` | 同为 500 kW | 同一业务键，保留一条并记录副本去向 |
+| `620 kW` 带警告，`0.62 MW` 通过质控 | 同为 620 kW | 按示例规则保留无警告的记录，保留两处原文 |
+| `40.041 kW` 和 `40.042 kW` | 显示时都为 40.0 kW | 原数不同，标记冲突并等待复核 |
+
+## 一分钟复现
+
+Python 3.10+ 即可，零第三方依赖。下载仓库后，在根目录运行。示例只在临时目录操作，不调用任何在线模型。
+
+```sh
+python -B skills/measure-ledger/scripts/demo.py
+```
+
+输出中 `equal_groups_rounded` 是按显示值判等的 3 组，`equal_groups_exact` 是真正等值的 2 组。程序还会故意改动临时副本中的一个读数，让你看到为什么只核对总行数会漏错。
+
+## 在自己的表上运行
+
+把 [measure-ledger 目录](skills/measure-ledger)交给支持 Skill 的助手，或直接运行脚本。先用示例生成可逐条查看的证据目录。
+
+```sh
+python -B skills/measure-ledger/scripts/ledger.py run skills/measure-ledger/assets/grid.csv skills/measure-ledger/assets/grid.rules.json audit-example
+python -B skills/measure-ledger/scripts/ledger.py check audit-example --table skills/measure-ledger/assets/grid.csv --rules skills/measure-ledger/assets/grid.rules.json
+```
+
+打开 `audit-example/clean.json` 看 6 条可用结果。`ledger.jsonl` 中有全部 18 条的原文和去向。`groups.json` 标记同键副本和冲突。`report.json` 按字段、问题类型和指标汇总，并列出需人工复核的记录。再次运行请使用新目录。
+
+处理自己的数据时替换表格和 [JSON 配置](skills/measure-ledger/assets/grid.rules.json)，在动手前核对键、单位、缺失定义和质控口径。支持长表 CSV、TSV 和 JSON。复杂日期、区间、宽表及来源优先级按数据工单写适配器。无证据的数字不会被自动补齐。软件只能检查你提供的规则和材料，无法证明原研究结论正确。
+
+**隐私**　离线脚本不联网。证据目录含原始记录的副本，分享前请脱敏。使用外部助手时，数据的处理取决于该助手的配置。
+
+## 复核与贡献
+
+```sh
+python -B -m unittest discover -s tests -v
+```
+
+欢迎提交合成输入、预期处置与差异说明。不要在 issue 上传私人数据或原始会话。本项目使用 AI 辅助开发，采用 [MIT 许可](LICENSE)。[玻尔参赛说明与对照](skills/measure-ledger/SUBMISSION.md)区分了本地示例与官方实测。

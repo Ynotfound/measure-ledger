@@ -1,0 +1,44 @@
+# Measure Ledger
+
+Which of these two readings can you safely collapse into one?
+
+| Observations from the same group | Decision in the example |
+| --- | --- |
+| `0.62 MW` and `620 kW` | The same quantity. Keep the copy that passed QC and link the other one to it. |
+| `40.041 kW` and `40.042 kW` | They both display as 40.0 kW. Their exact values disagree, so keep both in the conflict log. |
+
+Measure Ledger is an offline Python library and a [skill for AI assistants](skills/measure-ledger/SKILL.md). It helps reconcile numerical tables from published reports with their codebooks. It keeps zeros, missing values, censored readings, unit errors and disputed copies distinct. The included instructions for agents are in Chinese.
+
+## Run the experiment
+
+From the repository root with Python 3.10 or later, run this command. No packages, accounts or model calls are needed.
+
+```sh
+python -B skills/measure-ledger/scripts/demo.py
+```
+
+The two-quarter grid bulletin is entirely synthetic. One check replaces a source coordinate with a repeated one, leaving the total unchanged. Another edits a saved measurement. Both checks should detect the changes.
+
+## Inspect the evidence
+
+```sh
+python -B skills/measure-ledger/scripts/ledger.py run skills/measure-ledger/assets/grid.csv skills/measure-ledger/assets/grid.rules.json audit-example
+python -B skills/measure-ledger/scripts/ledger.py check audit-example --table skills/measure-ledger/assets/grid.csv --rules skills/measure-ledger/assets/grid.rules.json
+```
+
+- `clean.json` contains six usable rows. Display values are text to preserve precision. The `exact` field holds a rational number as a string.
+- `ledger.jsonl` includes all 18 observations, the input values, source locations and decisions. Only rows marked `keep` enter the cleaned table.
+- `groups.json` records representatives and disputed groups. `report.json` separates final decisions from issue counts. An observation can have several issues.
+- Each new destination contains the input bytes, rules, a code snapshot and a manifest. Keep the folder private. Use the installed checker to compare it with independent copies of the table and policy.
+
+To adapt the [sample rules](skills/measure-ledger/assets/grid.rules.json), name the actual grouping columns in `keys`, and specify the metric, value and unit columns. Set one target unit per metric. Each source unit maps to a factor or a pair `[factor, offset]`. Numeric strings may be exact fractions. Supply explicit missing tokens, range actions and QC mappings. Unsupported values go to review. The code does not infer a population, impute data or prove the source is correct.
+
+The CLI accepts one observation per row in CSV, TSV or a JSON array of records. Use a separate adapter for wide tables and compound cells. Keep the original document and the coordinates of every extracted value. Read the [field guide](skills/measure-ledger/references/rules.md) for details. Generate a new destination for a fresh run. Review pending observations even after a successful integrity check.
+
+## Development
+
+```sh
+python -B -m unittest discover -s tests -v
+```
+
+For reports, include a small synthetic table, its dictionary and the expected outcome. Never attach private data or session logs. Developed with AI assistance. [MIT license](LICENSE) · [中文](README.md)

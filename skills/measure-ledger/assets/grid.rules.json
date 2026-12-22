@@ -1,0 +1,33 @@
+{
+  "basis": "Synthetic grid bulletin, tables T1 and T2. One reading per zone, quarter and indicator.",
+  "keys": ["zone", "quarter"],
+  "key_rules": {"quarter": {"allowed": ["2025-Q1", "2025-Q2"]}},
+  "source": "cell",
+  "metric": "indicator",
+  "value": "reading",
+  "unit": "uom",
+  "flag": "flag",
+  "flags": {"P": "pass", "W": "warn", "X": "exclude"},
+  "aliases": {"mean_power": "load"},
+  "missing": {"—": "withheld", "ND": "not_detected"},
+  "metrics": {
+    "load": {
+      "basis": "Synthetic codebook P1. Power in kW, 0 through 15000. -999 means no reading.",
+      "missing": {"-999": "not_recorded"},
+      "target": "kW",
+      "units": {"MW": "1000", "W": "1/1000"},
+      "inline": true,
+      "lower": "0",
+      "upper": "15000",
+      "places": 1
+    },
+    "utilization": {
+      "basis": "Synthetic codebook U1. Convert an explicit fraction to percent. Reject outside 0 through 100.",
+      "target": "%",
+      "units": {"1": "100"},
+      "lower": "0",
+      "upper": "100",
+      "range_action": "exclude"
+    }
+  }
+}
