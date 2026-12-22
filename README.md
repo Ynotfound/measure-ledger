@@ -2,7 +2,7 @@
 
 **先换算，再判重，最后舍入。** 一个给 AI 助手用的科研表格清洗 Skill，附带可以单独运行的离线 Python 工具。拿到汇总表、数据字典和质控规则后，它把每项结果连接到原始单元格，让你能从清洗表往回检查。
 
-[使用说明](skills/measure-ledger/SKILL.md) · [自造数据](skills/measure-ledger/assets/grid.csv) · [字段规则](skills/measure-ledger/references/rules.md) · [跨表示例](skills/measure-ledger/references/mapping.md) · [English](README.en.md)
+[清洗汇总表](skills/measure-ledger/SKILL.md) · [核对多表](skills/join-audit/SKILL.md) · [核对文献](skills/excerpt-check/SKILL.md) · [自造数据](skills/measure-ledger/assets/grid.csv) · [字段规则](skills/measure-ledger/references/rules.md) · [跨表示例](skills/measure-ledger/references/mapping.md) · [English](README.en.md)
 
 | 原表中的两条记录 | 规范化后 | 程序怎么决定 |
 | --- | --- | --- |
@@ -49,6 +49,25 @@ python -B skills/join-audit/scripts/study.py verify join-example --original skil
 本地打开 `join-example/report.html`，展开分组下的说明，便能追到第 2 条测量和巡检表第 2、3、4 条。工具支持 CSV、TSV 和离线 SQLite，也能用 [claims.py](skills/join-audit/scripts/claims.py) 复核助手最后抄入 JSON 的数字。若每条巡检才是研究对象，请使用符合问题的计数单位。
 
 [规则](skills/join-audit/references/plan.md) · [合成数据](skills/join-audit/assets/runs.csv) · [方法及对照](skills/join-audit/SUBMISSION.md)
+
+## 摘录时，负号去哪了？
+
+[Excerpt Check](skills/excerpt-check/SKILL.md) 让助手从同一实验的两份摘录回到[原句](skills/excerpt-check/assets/page4.txt#L7)。在虚构的第 4 页，C 板背阴处温度为 **−4 °C**。
+
+| 摘录 | 换算为摄氏度 | 核对结果 |
+| --- | ---: | --- |
+| E06 · 4.0 °C | 4.0 | 待核。与原句相差一个负号 |
+| E19 · 269.15 K | −4.0 | 和同一位置的原文一致，保留 |
+
+```sh
+python -B skills/excerpt-check/scripts/excerpts.py demo excerpt-example
+python -B skills/excerpt-check/scripts/excerpts.py verify skills/excerpt-check/assets/plan.json excerpt-example
+python -B tests/compare_excerpts.py
+```
+
+打开 `excerpt-example/report.html`，展开 E06 看原始字段，点 R00019 对照另一份摘录。19 条自造记录中保留 8 条、3 条为副本、8 条待核。保留项有 6 条能对应原句，2 条只有文献定位。上限、区间、误差与点值分列，方便复核及统计。
+
+[字段与换算表](skills/excerpt-check/assets/plan.json) · [原文定位与交付检查](skills/excerpt-check/references/evidence.md) · [三组方法对照](skills/excerpt-check/SUBMISSION.md)
 
 ## 复核与贡献
 

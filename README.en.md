@@ -1,5 +1,7 @@
 # Measure Ledger
 
+[Clean tables](skills/measure-ledger/SKILL.md) · [Audit joins](skills/join-audit/SKILL.md) · [Check paper excerpts](skills/excerpt-check/SKILL.md)
+
 Which of these two readings can you safely collapse into one?
 
 | Observations from the same group | Decision in the example |
@@ -47,6 +49,25 @@ python -B skills/join-audit/scripts/study.py verify join-example --original skil
 ```
 
 Open `join-example/report.html` locally. Follow record 2 to lookup records 2, 3 and 4. Choose the unit of analysis from the question. The scripts handle local CSV, TSV and SQLite. For task-specific outputs, [verify selected JSON claims](skills/join-audit/references/handoff.md).
+
+## Did the extractor lose a minus sign?
+
+[Excerpt Check](skills/excerpt-check/SKILL.md) compares a measurement with an independently located source passage. In the [fictional page](skills/excerpt-check/assets/page4.txt#L7), panel C in the shade reads **−4 °C**.
+
+| Extraction | In °C | Decision |
+| --- | ---: | --- |
+| E06 · 4.0 °C | 4.0 | Check the missing sign |
+| E19 · 269.15 K | −4.0 | Keep the reading that matches the passage |
+
+```sh
+python -B skills/excerpt-check/scripts/excerpts.py demo excerpt-example
+python -B skills/excerpt-check/scripts/excerpts.py verify skills/excerpt-check/assets/plan.json excerpt-example
+python -B tests/compare_excerpts.py
+```
+
+Open `excerpt-example/report.html`. Expand E06 to see the original fields, then follow R00019. The 19 synthetic extractions yield eight retained measurements, three duplicate copies and eight rows to review. Six retained measurements match an independent passage. Two have a locator only.
+
+The [example plan](skills/excerpt-check/assets/plan.json) controls field aliases, grouping keys, decimal conventions and rational unit conversions. Uncertainty widths scale without a temperature offset. A bound such as `<5` gets its own column. Use `measurements.json` for exact values and `ledger.jsonl` for the complete history.
 
 ## Development
 

@@ -1,0 +1,8 @@
+Study P · p. 4 · Table 2 (fictional material)
+Panel A, shade, run 1 | Surface temperature 20.0 ± 1.0 °C | mean ± SD
+Panel A, sun, run 1 | Surface temperature 20.0 ± 1.0 °C | mean ± SD
+Panel A, sun, run 1 | Flux 0,42–0,48 kW m⁻² | observed range
+Panel B, sun, run 1 | Flux < 5 W/m² | detection ceiling
+Panel B, sun, run 2 | Emissivity 95 % | dimensionless fraction
+Panel C, shade, run 1 | Surface temperature −4.0 °C | single read
+Panel C, shade, run 2 | Surface temperature 21.5 °C | single read

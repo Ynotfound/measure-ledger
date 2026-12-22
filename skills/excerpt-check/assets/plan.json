@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "case_id": "panel-study-demo",
+  "identity": [
+    "panel",
+    "mode",
+    "run"
+  ],
+  "columns": {
+    "id": [
+      "extraction"
+    ],
+    "paper": [
+      "source"
+    ],
+    "place": [
+      "table_cell"
+    ],
+    "panel": [
+      "tile"
+    ],
+    "mode": [
+      "state"
+    ],
+    "run": [
+      "trial"
+    ],
+    "metric": [
+      "quantity"
+    ],
+    "value": [
+      "reading"
+    ],
+    "unit": [
+      "units"
+    ]
+  },
+  "aliases": {
+    "paper": {
+      "Study P": "P"
+    },
+    "panel": {
+      "A-01": "A"
+    },
+    "mode": {
+      "in shade": "shade"
+    },
+    "metric": {
+      "T_surface": "temperature",
+      "flux density": "flux"
+    }
+  },
+  "missing": [
+    "",
+    "N/A",
+    "not reported",
+    "—"
+  ],
+  "metrics": {
+    "temperature": {
+      "target": "°C",
+      "places": 2,
+      "units": {
+        "°C": {
+          "factor": "1",
+          "aliases": [
+            "℃"
+          ]
+        },
+        "K": {
+          "factor": "1",
+          "offset": "-273.15"
+        },
+        "°F": {
+          "factor": "5/9",
+          "offset": "-160/9"
+        }
+      }
+    },
+    "flux": {
+      "target": "W/m²",
+      "places": 1,
+      "min": "0",
+      "units": {
+        "W/m²": {
+          "factor": "1",
+          "aliases": [
+            "W m⁻²",
+            "W/m2"
+          ]
+        },
+        "kW/m²": {
+          "factor": "1000",
+          "aliases": [
+            "kW m⁻²"
+          ]
+        },
+        "mW/m²": {
+          "factor": "0.001"
+        }
+      }
+    },
+    "emissivity": {
+      "target": "1",
+      "places": 3,
+      "min": "0",
+      "max": "1",
+      "units": {
+        "1": {
+          "factor": "1"
+        },
+        "%": {
+          "factor": "0.01"
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "file": "extract.csv",
+      "numbers": "point"
+    },
+    {
+      "file": "second.jsonl",
+      "numbers": "comma"
+    }
+  ],
+  "evidence": {
+    "file": "anchors.json",
+    "policy": "if_present"
+  }
+}

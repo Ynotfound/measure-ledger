@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excerpt Check"
+  short_description: "Check measurements against cited source passages"
+  default_prompt: "Use $excerpt-check to compare extracted measurements with the cited text, preserving units, uncertainty and every source row."

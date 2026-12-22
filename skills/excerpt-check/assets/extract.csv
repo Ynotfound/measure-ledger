@@ -1,0 +1,15 @@
+id,paper,place,panel,mode,run,metric,value,unit,operator_note
+E01,P,T2.1,A,shade,1,temperature,68 ± 1.8,°F,converted by extractor
+E02,P,T2.2,A,sun,1,temperature,20.0(10),°C,last digit notation
+E03,P,T2.3,A,sun,1,flux,420–480,W/m²,range
+E04,P,T2.4,B,sun,1,flux,<5,W/m2,censored
+E05,P,T2.5,B,sun,2,emissivity,0.95,1,fraction
+E06,P,T2.6,C,shade,1,temperature,4.0,°C,lost sign
+E07,P,T2.7,C,sun,2,temperature,21.5,°C,wrong context
+E08,Q,fig3,A,sun,1,flux,460.041,W/m²,figure digitization
+E09,Q,fig3,A,sun,1,flux,460.042,W/m²,another extraction
+E10,Q,fig4,A,sun,1,flux,12,mystery,unlisted unit
+E11,Q,fig5,A,shade,2,emissivity,not reported,%,unavailable
+E12,Q,fig6,B,shade,2,emissivity,111,%,suspect percentage
+E13,Q,fig7,A,shade,1,temperature,20.0 ± 1.0,°C,independent paper
+E14,Q,fig7,A,shade,2,temperature,20.0 ± 1.0,°C,second replicate

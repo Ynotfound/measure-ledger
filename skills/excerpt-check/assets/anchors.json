@@ -1,0 +1,114 @@
+[
+  {
+    "paper": "P",
+    "place": "T2.1",
+    "metric": "temperature",
+    "context": {
+      "panel": "A",
+      "mode": "shade",
+      "run": "1"
+    },
+    "file": "page4.txt",
+    "line": 2,
+    "before": "Panel A, shade, run 1 | Surface temperature ",
+    "after": " | mean ± SD",
+    "unit": "°C",
+    "numbers": "point"
+  },
+  {
+    "paper": "P",
+    "place": "T2.2",
+    "metric": "temperature",
+    "context": {
+      "panel": "A",
+      "mode": "sun",
+      "run": "1"
+    },
+    "file": "page4.txt",
+    "line": 3,
+    "before": "Panel A, sun, run 1 | Surface temperature ",
+    "after": " | mean ± SD",
+    "unit": "°C",
+    "numbers": "point"
+  },
+  {
+    "paper": "P",
+    "place": "T2.3",
+    "metric": "flux",
+    "context": {
+      "panel": "A",
+      "mode": "sun",
+      "run": "1"
+    },
+    "file": "page4.txt",
+    "line": 4,
+    "before": "Panel A, sun, run 1 | Flux ",
+    "after": " | observed range",
+    "unit": "kW m⁻²",
+    "numbers": "comma"
+  },
+  {
+    "paper": "P",
+    "place": "T2.4",
+    "metric": "flux",
+    "context": {
+      "panel": "B",
+      "mode": "sun",
+      "run": "1"
+    },
+    "file": "page4.txt",
+    "line": 5,
+    "before": "Panel B, sun, run 1 | Flux ",
+    "after": " | detection ceiling",
+    "unit": "W/m²",
+    "numbers": "point"
+  },
+  {
+    "paper": "P",
+    "place": "T2.5",
+    "metric": "emissivity",
+    "context": {
+      "panel": "B",
+      "mode": "sun",
+      "run": "2"
+    },
+    "file": "page4.txt",
+    "line": 6,
+    "before": "Panel B, sun, run 2 | Emissivity ",
+    "after": " | dimensionless fraction",
+    "unit": "%",
+    "numbers": "point"
+  },
+  {
+    "paper": "P",
+    "place": "T2.6",
+    "metric": "temperature",
+    "context": {
+      "panel": "C",
+      "mode": "shade",
+      "run": "1"
+    },
+    "file": "page4.txt",
+    "line": 7,
+    "before": "Panel C, shade, run 1 | Surface temperature ",
+    "after": " | single read",
+    "unit": "°C",
+    "numbers": "point"
+  },
+  {
+    "paper": "P",
+    "place": "T2.7",
+    "metric": "temperature",
+    "context": {
+      "panel": "C",
+      "mode": "shade",
+      "run": "2"
+    },
+    "file": "page4.txt",
+    "line": 8,
+    "before": "Panel C, shade, run 2 | Surface temperature ",
+    "after": " | single read",
+    "unit": "°C",
+    "numbers": "point"
+  }
+]
