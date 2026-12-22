@@ -35,6 +35,21 @@ python -B skills/measure-ledger/scripts/ledger.py check audit-example --table sk
 
 **隐私**　离线脚本不联网。证据目录含原始记录的副本，分享前请脱敏。使用外部助手时，数据的处理取决于该助手的配置。
 
+## 合并后，哪一组均值更高？
+
+[Join Audit](skills/join-audit/SKILL.md) 把清洗后的测量表和另一张标签表接起来。样例的 6 次有效测量中，一台设备有 3 次巡检。直接按设备号合并，试验组均值是 **15 Wh**，高于对照组的 **14 Wh**。每次测量计一次，试验组只有 **13 Wh**。两种算法使用完全相同的 6 次测量。
+
+![同一批次按测量记录计权和按巡检记录计权，结论相反。](docs/join-audit.svg)
+
+```sh
+python -B skills/join-audit/scripts/study.py demo join-example
+python -B skills/join-audit/scripts/study.py verify join-example --original skills/join-audit/assets/plan.json
+```
+
+本地打开 `join-example/report.html`，展开分组下的说明，便能追到第 2 条测量和巡检表第 2、3、4 条。工具支持 CSV、TSV 和离线 SQLite，也能用 [claims.py](skills/join-audit/scripts/claims.py) 复核助手最后抄入 JSON 的数字。若每条巡检才是研究对象，请使用符合问题的计数单位。
+
+[规则](skills/join-audit/references/plan.md) · [合成数据](skills/join-audit/assets/runs.csv) · [方法及对照](skills/join-audit/SUBMISSION.md)
+
 ## 复核与贡献
 
 ```sh

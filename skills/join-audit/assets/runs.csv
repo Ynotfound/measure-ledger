@@ -1,0 +1,15 @@
+run,meter,loss,unit
+a01,B01,8000,mWh
+a02,B02,18,Wh
+a03,B03,13,Wh
+b01,C01,11000,mWh
+b02,C02,17,Wh
+b03,C03,14,Wh
+r07,B02,-999,Wh
+r08,X10,1000,mWh
+r09,B01,4,kWh
+r10,,3,Wh
+r11,C01,10,Wh
+r11,C01,10,Wh
+r12,X11,20,Wh
+r13,B01,240,Wh

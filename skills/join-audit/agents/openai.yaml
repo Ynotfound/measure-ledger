@@ -1,0 +1,4 @@
+interface:
+  display_name: "Join Audit"
+  short_description: "Check how repeated matches change group means"
+  default_prompt: "Use $join-audit to check the grain of these tables, explain exclusions, and produce a reproducible grouped report."

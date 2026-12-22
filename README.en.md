@@ -35,6 +35,19 @@ To adapt the [sample rules](skills/measure-ledger/assets/grid.rules.json), name 
 
 The CLI accepts one observation per row in CSV, TSV or a JSON array of records. Use a separate adapter for wide tables and compound cells. Keep the original document and the coordinates of every extracted value. Read the [field guide](skills/measure-ledger/references/rules.md) for details. Generate a new destination for a fresh run. Review pending observations even after a successful integrity check.
 
+## When a join reverses a comparison
+
+[Join Audit](skills/join-audit/SKILL.md) traces measurements through a lookup, grouped estimates, a chart and a final JSON claim. One meter had three inspections. Repeating each measurement for every inspection makes the Pilot mean **15 Wh**, above Control at **14 Wh**. Counting each measurement once puts Pilot at **13 Wh**. Both estimates use the same six eligible runs.
+
+![Six measurements. Only Pilot moves when repeated lookup matches count.](docs/join-audit.svg)
+
+```sh
+python -B skills/join-audit/scripts/study.py demo join-example
+python -B skills/join-audit/scripts/study.py verify join-example --original skills/join-audit/assets/plan.json
+```
+
+Open `join-example/report.html` locally. Follow record 2 to lookup records 2, 3 and 4. Choose the unit of analysis from the question. The scripts handle local CSV, TSV and SQLite. For task-specific outputs, [verify selected JSON claims](skills/join-audit/references/handoff.md).
+
 ## Development
 
 ```sh

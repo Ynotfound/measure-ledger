@@ -1,0 +1,12 @@
+station,arm,inspection
+B01,Pilot,1
+B02,Pilot,1
+B02,Pilot,2
+B02,Pilot,3
+B03,Pilot,1
+C01,Control,1
+C02,Control,1
+C03,Control,1
+X10,Control,1
+X10,Pilot,2
+None,Spare,1

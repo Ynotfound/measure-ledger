@@ -1,0 +1,40 @@
+{
+  "title": "Energy lost per bench run",
+  "data": {
+    "path": "runs.csv",
+    "grain": [
+      "run"
+    ]
+  },
+  "lookup": {
+    "path": "meters.csv",
+    "on": {
+      "meter": "station"
+    },
+    "equal": "fold"
+  },
+  "group": "arm",
+  "metrics": {
+    "loss": {
+      "unit": "Wh",
+      "unit_field": "unit",
+      "scale": {
+        "Wh": 1,
+        "mWh": "0.001"
+      },
+      "range": [
+        0,
+        100
+      ],
+      "missing": [
+        "-999"
+      ]
+    }
+  },
+  "missing": [
+    "",
+    "NA"
+  ],
+  "trim": false,
+  "digits": 2
+}
