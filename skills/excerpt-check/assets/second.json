@@ -1,0 +1,7 @@
+[
+{"extraction":"E15","source":"Study P","table_cell":"T2.1","tile":"A-01","state":"in shade","trial":"1","quantity":"T_surface","reading":"20,0 ± 1,0","units":"℃"},
+{"extraction":"E16","source":"Study P","table_cell":"T2.3","tile":"A","state":"sun","trial":"1","quantity":"flux density","reading":"0,42–0,48","units":"kW m⁻²"},
+{"extraction":"E17","source":"Study P","table_cell":"T2.4","tile":"B","state":"sun","trial":"1","quantity":"flux","reading":"0,005","units":"kW/m²"},
+{"extraction":"E18","source":"Study P","table_cell":"T2.5","tile":"B","state":"sun","trial":"2","quantity":"emissivity","reading":"95","units":"%"},
+{"extraction":"E19","source":"Study P","table_cell":"T2.6","tile":"C","state":"shade","trial":"1","quantity":"temperature","reading":"269,15","units":"K"}
+]

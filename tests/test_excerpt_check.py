@@ -293,11 +293,11 @@ class AuditCases(unittest.TestCase):
         self.assertEqual(self.by_id(self.run_plan(), "E09")["issues"], ["D02.incomplete_peer"])
 
     def test_ambiguous_headers(self):
-        self.edit("second.jsonl", '"units":"℃"', '"units":"℃","unit":"°F"')
+        self.edit("second.json", '"units":"℃"', '"units":"℃","unit":"°F"')
         self.assertEqual(self.by_id(self.run_plan(), "E15")["issues"], ["F01.ambiguous.unit"])
 
     def test_duplicate_ids(self):
-        self.edit("second.jsonl", "E15", "E02")
+        self.edit("second.json", "E15", "E02")
         r = [x for x in self.run_plan()["ledger"] if x["mapped"]["id"] == "E02"]
         self.assertEqual(len(r), 2)
         self.assertTrue(all("F03.duplicate_id" in x["issues"] for x in r))
@@ -322,9 +322,9 @@ class AuditCases(unittest.TestCase):
 
     def test_empty_input(self):
         self.obj["sources"] = self.obj["sources"][1:]
-        self.write("second.jsonl", "")
+        self.write("second.json", "[]")
         a = self.run_plan()["report"]
-        self.assertEqual(a["empty_tables"], ["second.jsonl"])
+        self.assertEqual(a["empty_tables"], ["second.json"])
         self.assertEqual(a["status"], "no_result")
 
     def test_clean_small_file(self):
@@ -573,7 +573,7 @@ class AuditCases(unittest.TestCase):
         self.assertIn("new output directory", err.getvalue())
 
     def test_undeclared_format(self):
-        self.obj["sources"] = [{"file": "second.jsonl", "number_column": "unknown",
+        self.obj["sources"] = [{"file": "second.json", "number_column": "unknown",
                                 "formats": {"DE": "comma"}}]
         d = self.run_plan()
         self.assertEqual(d["report"]["kept"], 0)
