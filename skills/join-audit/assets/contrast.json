@@ -1,0 +1,26 @@
+{
+  "mode": "reconcile",
+  "title": "Wind tunnel · two instrument exports",
+  "left": {
+    "path": "draft.csv"
+  },
+  "right": {
+    "path": "revised.tsv"
+  },
+  "key": {
+    "test": "id"
+  },
+  "fields": {
+    "rig": "station",
+    "load": {
+      "right": "reading",
+      "unit": "N",
+      "right_scale": "0.001",
+      "atol": "0.01"
+    }
+  },
+  "missing": [
+    "NA"
+  ],
+  "digits": 3
+}

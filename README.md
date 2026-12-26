@@ -60,6 +60,17 @@ python -B skills/join-audit/scripts/study.py verify join-example --original skil
 
 [规则](skills/join-audit/references/plan.md) · [合成数据](skills/join-audit/assets/runs.csv) · [方法及对照](skills/join-audit/SUBMISSION.md)
 
+### 两份导出表各有 11 行，为什么均值变了？
+
+在[风洞样例](skills/join-audit/assets/contrast.json)中，修改版的平均载荷增加 **1.292 N**。比较能逐条对应的 7 对记录，实际平均改变量只有 **0.144 N**。前者用两边各自有效的记录，后者固定观察对象。重复编号、缺测和单侧新增的记录会改变这两种算法的差距。
+
+```sh
+python -B skills/join-audit/scripts/study.py reconcile-demo wind-tunnel
+python -B skills/join-audit/scripts/study.py verify wind-tunnel --original skills/join-audit/assets/contrast.json
+```
+
+打开 `wind-tunnel/report.html` 看四个均值与样本量。按组号从 `locators.jsonl` 回到原始行核实。没有稳定编号时可以[按记录和出现次数核对](skills/join-audit/references/reconcile.md)，无法据此判断某个个体改了多少。
+
 ## 摘录时，负号去哪了？
 
 [Excerpt Check](skills/excerpt-check/SKILL.md) 让助手从同一实验的两份摘录回到[原句](skills/excerpt-check/assets/page4.txt#L7)。在虚构的第 4 页，C 板背阴处温度为 **−4 °C**。

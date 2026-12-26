@@ -69,6 +69,17 @@ python -B skills/join-audit/scripts/study.py verify join-example --original skil
 
 Open `join-example/report.html` locally. Follow record 2 to lookup records 2, 3 and 4. Choose the unit of analysis from the question. The scripts handle local CSV, TSV and SQLite. For task-specific outputs, [verify selected JSON claims](skills/join-audit/references/handoff.md).
 
+### Why did the average change when both exports contain 11 records?
+
+The [wind tunnel example](skills/join-audit/assets/contrast.json) shows a rise of **1.292 N** in mean load across all valid records. Holding the sample fixed at seven unique pairs yields a mean revision of only **0.144 N**. Duplicate IDs, missing readings and records present in just one export change the composition of the two samples.
+
+```sh
+python -B skills/join-audit/scripts/study.py reconcile-demo wind-tunnel
+python -B skills/join-audit/scripts/study.py verify wind-tunnel --original skills/join-audit/assets/contrast.json
+```
+
+Open `wind-tunnel/report.html` for the four means and their denominators. Follow a group number to `locators.jsonl` for the original lines or database references. Without a stable ID, [compare rows with their multiplicities](skills/join-audit/references/reconcile.md). Individual revisions remain unknown.
+
 ## Did the extractor lose a minus sign?
 
 [Excerpt Check](skills/excerpt-check/SKILL.md) compares a measurement with an independently located source passage. In the [fictional page](skills/excerpt-check/assets/page4.txt#L7), panel C in the shade reads **−4 °C**.

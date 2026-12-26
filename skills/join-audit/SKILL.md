@@ -1,6 +1,6 @@
 ---
 name: join-audit
-description: "Run a reproducible research table analysis from data import through cleaning, grouped statistics, a chart and a checked report. Use for CSV, TSV or SQLite, especially repeated matches across tables, ambiguous observation keys, unit changes or stale numbers in a final result. 适用于科研数据清洗、多步骤分析、表格合并与报告核验。"
+description: "Analyze research tables from CSV, TSV or SQLite. Reconcile exports, trace duplicate joins, check changes in means and verify reported results. 适合核对多表、重复计数、单位差异及报告数字。"
 ---
 
 # Join Audit
@@ -13,7 +13,18 @@ Find out whether the observation being counted changed between the source and th
 2. Make a short checklist of deliverables. Save a first partial answer as soon as the first calculation is justified. Work in a separate directory and preserve original materials. On Playground, use `/app/work` for scratch and `/app/output` for final results, code, audit evidence, requested editable files and previews. The installed skill may be at `/skills/weekly-skill`.
 3. Ask what one independent measurement means. Distinguish an observation, repeat, entity, lookup record and joined pair. Determine which counts and denominators the question needs. Decide whether repeated labels can be collapsed *before* inspecting group ranks. An intentional many-to-many relationship needs its own estimator.
 
-## Inspect and run
+## When two files are exports of the same records
+
+If the inputs may overlap, establish their relationship before joining, appending or dropping rows. Follow [source reconciliation](references/reconcile.md) to compare a CSV, TSV or SQLite snapshot with another. Use a stable observation key if documented. Otherwise omit the key and compare repeated rows as a multiset. Check units explicitly.
+
+```sh
+python -B "$S/scripts/study.py" run reconciliation.json contrast-1
+python -B "$S/scripts/study.py" verify contrast-1 --original reconciliation.json
+```
+
+See [a complete demonstration plan](assets/contrast.json). Review selected and omitted columns, differences, ambiguous groups and paired denominators. Use `groups.jsonl` for snapshot positions and `locators.jsonl` to find original lines or database records. Separate revised pairs from one-sided groups in `change_counts`. Distinguish the overall difference between means from changes on the same records. Report uncertainty about which version is authoritative. Continue with the requested analysis on the justified source, retaining the comparison as evidence.
+
+## Inspect and run a grouping or lookup
 
 ```sh
 python -B "$S/scripts/study.py" inspect measurements.csv
@@ -38,7 +49,7 @@ python -B "$S/scripts/study.py" run plan.json report-1
 python -B "$S/scripts/study.py" verify report-1 --original plan.json
 ```
 
-Use a new output directory per run. Inspect `summary.json` for denominators, units, held records and changes of group order. Trace examples via `rows.jsonl` → `mapping.json` → `data.json` and `lookup.json`. One-based record numbers refer to logical snapshots, not physical lines. Reconcile input = retained + held **per metric**. Review all reasons, including simultaneous structural and parsing problems. Empty estimates stay null.
+Use a new output directory per run. Inspect `summary.json` for denominators, units, held records and changes of group order. Trace examples via `rows.jsonl` → `mapping.json` → `data.json` and `lookup.json`. One-based record numbers refer to logical snapshots. Look up `locators[record - 1]` in each snapshot for the physical lines or database references. Reconcile input = retained + held **per metric**. Review all reasons, including simultaneous structural and parsing problems. Empty estimates stay null.
 
 Examine `report.html` and `range-01.svg`. The circle is the observation mean, the diamond is the hypothetical mean weighted by matching records and the line is the observed range. Confirm marks, captions and units against the numeric summary. Never infer significance from their separation. For multiple metrics the chart numbers follow sorted metric names and skip metrics without observations. Retain a chart only if it helps answer the question.
 
@@ -54,6 +65,9 @@ Examine `report.html` and `range-01.svg`. The circle is the observation mean, th
 
 ```sh
 python -B "$S/scripts/study.py" demo sample-check
+python -B "$S/scripts/study.py" reconcile-demo export-check
 ```
 
 The illustrative energy table contains 14 entries. Six supply measurements. The Pilot mean of 13 Wh becomes 15 Wh when repeated matches count. Control stays at 14 Wh. The example uses fabricated bench records and contains no official answers.
+
+The second example compares two wind tunnel exports. The right mean exceeds the left by about 1.292 N. The mean revision on seven unambiguous pairs is only 0.144 N. Do not use either number for new inputs.

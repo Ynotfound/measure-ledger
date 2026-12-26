@@ -35,6 +35,21 @@ def expected(summary, link):
     require(isinstance(link, dict) and set(link) <= {"target", "stat", "metric", "group", "round"},
             "unknown link option")
     key = link["stat"]
+    if "comparison" in summary:
+        require("group" not in link, "a source comparison has no group selector")
+        if key in summary["change_counts"]:
+            require("metric" not in link, "change counts have no metric")
+            return summary["change_counts"][key]
+        if key in ("groups", "exact", "within_tolerance", "changed",
+                   "unpaired_for_review", "unresolved_pair_cells"):
+            require("metric" not in link, "comparison totals have no metric")
+            return summary[key]
+        means = summary["fields"][link["metric"]]["means"]
+        if key in ("left_composition", "paired_revision", "right_composition"):
+            return means["parts"][key] if means["parts"] else None
+        require(key in ("left_mean", "right_mean", "paired_left", "paired_right", "gap", "paired_n"),
+                "unknown source statistic")
+        return means[key]
     if key in TOTALS:
         require("metric" not in link and "group" not in link, "row totals have no metric/group")
         return summary[key]

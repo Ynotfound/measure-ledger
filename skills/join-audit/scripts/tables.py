@@ -109,14 +109,50 @@ def _table(file, name):
     try:
         require(name in _names(conn), "choose an ordinary table listed by inspect")
         quoted = '"' + name.replace('"', '""') + '"'
-        columns = [r[1] for r in conn.execute("PRAGMA table_xinfo(" + quoted + ")") if r[6] == 0]
+        info = list(conn.execute("PRAGMA table_xinfo(" + quoted + ")"))
+        columns = [r[1] for r in info if r[6] == 0]
         require(0 < len(columns) <= MAX_COLS, "missing columns or too many SQLite columns")
         # Reproducible logical record numbers, including WITHOUT ROWID tables.
         fields = ", ".join('"' + x.replace('"', '""') + '"' for x in columns)
         order = ", ".join(str(i + 1) + " COLLATE BINARY" for i in range(len(columns)))
+        # Users need a way back from a sorted snapshot to this specific database.
+        # Never confuse a user column named rowid (including a hidden one) with the table key.
+        occupied = {r[1].lower() for r in info}
+        alias = next((v for v in ("rowid", "_rowid_", "oid") if v not in occupied), None)
+        if alias:
+            try:
+                conn.execute(f"SELECT {alias} FROM {quoted} LIMIT 0")
+            except sqlite3.OperationalError as exc:
+                if "no such column" not in str(exc).lower():
+                    raise
+                alias = None  # WITHOUT ROWID
+        primary = [r[1] for r in sorted(info, key=lambda r: r[5]) if r[5] and r[6] == 0]
+        positions = [columns.index(k) for k in primary]
+        if alias:
+            fields += ", " + alias
+            order += ", " + alias
         cursor = conn.execute(f"SELECT {fields} FROM {quoted} ORDER BY {order} LIMIT ?",
                               (MAX_ROWS + 1,))
-        return _materialize(columns, cursor)
+        locations = []
+
+        def records():
+            for row in cursor:
+                if alias:
+                    locations.append({"rowid": str(row[-1])})
+                    yield row[:-1]
+                else:
+                    key = [row[i] for i in positions]
+                    if key and None not in key:
+                        # Keep storage classes distinct for composite keys with mixed types.
+                        locations.append({"primary_key": [_cell(k) for k in key],
+                                          "types": [type(k).__name__ for k in key]})
+                    else:
+                        locations.append({"snapshot_only": True})
+                    yield row
+
+        result = _materialize(columns, records())
+        result.update(rowid_alias=alias, primary_key=primary, locators=locations)
+        return result
     finally:
         conn.close()
 
@@ -132,8 +168,18 @@ def snapshot(file, table=None):
         data = file.read_bytes()
         reader = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""),
                             delimiter="\t" if suffix == ".tsv" else ",", strict=True)
-        result = _materialize(next(reader, []), reader)
-        result.update(kind=suffix[1:], file_sha256=digest(data))
+        header = next(reader, [])
+        locations = []
+
+        def records():
+            last = reader.line_num
+            for row in reader:
+                locations.append({"lines": [last + 1, reader.line_num]})
+                last = reader.line_num
+                yield row
+
+        result = _materialize(header, records())
+        result.update(kind=suffix[1:], file_sha256=digest(data), locators=locations)
     else:
         result = _table(file, table)
         result.update(kind="sqlite", table=table)

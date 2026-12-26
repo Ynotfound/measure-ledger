@@ -7,28 +7,40 @@ import sqlite3
 import sys
 
 from audit import analyze
+from contrast_report import artifacts
+from reconcile import reconcile, validate_reconciliation
 from plan import validate
 from publish import report
 from tables import digest, encode, profile, read_json, require, snapshot, table_names
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.0"
+VERSION = "1.1.0"
+
+
+def roles(p):
+    if p.get("mode") == "reconcile":
+        return ("left", "right")
+    return ("data", "lookup") if "lookup" in p else ("data",)
 
 
 def source_files():
     return {f"code/{k}": (HERE / k).read_bytes() for k in
-            ("study.py", "tables.py", "plan.py", "audit.py", "publish.py", "claims.py")}
+            ("study.py", "tables.py", "plan.py", "audit.py", "publish.py", "claims.py",
+             "reconcile.py", "contrast_report.py")}
 
 
 def read_plan(path):
     p = read_json(path)
-    validate(p)
+    if isinstance(p, dict) and p.get("mode") == "reconcile":
+        validate_reconciliation(p)
+    else:
+        validate(p)
     return p
 
 
 def extract(path, p):
     inputs = {}
-    for name in ("data", "lookup"):
+    for name in roles(p):
         if name in p:
             block = p[name]
             file = Path(block["path"])
@@ -57,7 +69,22 @@ def hashes(files):
     return {name: digest(blob) for name, blob in files.items()}
 
 
+def locate(groups, inputs):
+    """One line per physical observation, including duplicates and missing keys."""
+    for group in groups:
+        for side in ("left", "right"):
+            for record in group[side]:
+                loc = inputs[side]["locators"][record - 1]
+                yield encode(dict(group=group["id"], state=group["state"],
+                                  side=side, record=record, **loc))
+
+
 def outputs(p, inputs):
+    if p.get("mode") == "reconcile":
+        summary, groups = reconcile(p, inputs)
+        files = artifacts(p, summary, groups, VERSION)
+        files["locators.jsonl"] = "".join(locate(groups, inputs))
+        return summary, {k: v.encode() for k, v in files.items()}
     summary, log, buckets = analyze(p, inputs)
     files = report(p, summary, log, buckets)
     files["summary.json"] = encode(summary)
@@ -80,6 +107,9 @@ def run(p, inputs, folder):
     write(folder, files)
     full = {**first, **files, "checkpoint.json": encode(hashes(first)).encode()}
     write(folder, {"manifest.json": encode(hashes(full)).encode()})
+    if p.get("mode") == "reconcile":
+        return {k: summary[k] for k in ("status", "comparison", "groups", "exact", "within_tolerance",
+                                        "changed", "change_counts", "unpaired_for_review", "unresolved_pair_cells")}
     return dict(status=summary["status"], total=summary["total"], kept_any=summary["kept_any"],
                 metrics={k: dict(kept=m["kept"], held=m["held"], changes=len(m["changes"]))
                          for k, m in summary["metrics"].items()})
@@ -95,7 +125,7 @@ def _check(folder, name, expected):
 def checkpoint(folder):
     folder = Path(folder).resolve()
     p = read_plan(folder/"plan.json")
-    inputs = {k: read_json(folder/(k+".json")) for k in ("data", "lookup") if k in p}
+    inputs = {k: read_json(folder/(k+".json")) for k in roles(p)}
     first = {**evidence(p, inputs), **source_files()}
     for name, data in first.items():
         _check(folder, name, data)
@@ -134,6 +164,8 @@ def main(args=None):
     a = cmds.add_parser("rebuild", help="recover outputs from a valid checkpoint in a new directory")
     a.add_argument("folder", type=Path)
     a.add_argument("new", type=Path)
+    a = cmds.add_parser("reconcile-demo", help="compare the two synthetic instrument exports")
+    a.add_argument("folder", type=Path)
     a = cmds.add_parser("demo", help="run and verify the synthetic meter example")
     a.add_argument("folder", type=Path)
     ns = ap.parse_args(args)
@@ -143,11 +175,12 @@ def main(args=None):
                 result = {"tables": table_names(ns.file)}
             else:
                 result = profile(snapshot(ns.file, ns.table))
-        elif ns.action in ("run", "demo"):
-            plan = ns.plan if ns.action == "run" else HERE.parent/"assets"/"plan.json"
+        elif ns.action in ("run", "demo", "reconcile-demo"):
+            sample = "contrast.json" if ns.action == "reconcile-demo" else "plan.json"
+            plan = ns.plan if ns.action == "run" else HERE.parent/"assets"/sample
             p = read_plan(plan)
             result = run(p, extract(plan, p), ns.folder)
-            if ns.action == "demo":
+            if ns.action != "run":
                 result.update(verify(ns.folder, plan))
         elif ns.action == "rebuild":
             p, inputs, _ = checkpoint(ns.folder)
