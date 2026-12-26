@@ -1,6 +1,6 @@
 # Measure Ledger
 
-[Clean tables](skills/measure-ledger/SKILL.md) · [Audit joins](skills/join-audit/SKILL.md) · [Check paper excerpts](skills/excerpt-check/SKILL.md)
+[Clean tables](skills/measure-ledger/SKILL.md) · [Audit joins](skills/join-audit/SKILL.md) · [Check paper excerpts](skills/excerpt-check/SKILL.md) · [Audit independent units](skills/unit-of-analysis/SKILL.md)
 
 Which of these two readings can you safely collapse into one?
 
@@ -68,6 +68,20 @@ python -B tests/compare_excerpts.py
 Open `excerpt-example/report.html`. Expand E06 to see the original fields, then follow R00019. The 19 synthetic extractions yield eight retained measurements, three duplicate copies and eight rows to review. Six retained measurements match an independent passage. Two have a locator only.
 
 The [example plan](skills/excerpt-check/assets/plan.json) controls field aliases, grouping keys, decimal conventions and rational unit conversions. Uncertainty widths scale without a temperature offset. A bound such as `<5` gets its own column. Use `measurements.json` for exact values and `ledger.jsonl` for the complete history.
+
+## How many independent samples are in 128 readings?
+
+In the [Unit of Analysis](skills/unit-of-analysis/SKILL.md) example, each device contributes eight readings. Treating the readings as independent yields a nominal 95% interval of [0.305, 0.895] mV. The device-level interval is [−0.359, 1.559] mV, with eight devices per arm. Both analyses estimate a difference of 0.60 mV. Doubling every technical reading leaves the device-level result unchanged.
+
+This extension uses NumPy and SciPy, with openpyxl for spreadsheets. See the [environment and input guide](skills/unit-of-analysis/references/input.md) and [statistical conventions](skills/unit-of-analysis/references/methods.md). The other three tools still work with the standard library.
+
+```sh
+python -B skills/unit-of-analysis/scripts/units.py demo unit-example
+python -B skills/unit-of-analysis/scripts/units.py verify skills/unit-of-analysis/assets/calibration.json unit-example
+python -B skills/unit-of-analysis/scripts/compare_example.py
+```
+
+Open `unit-example/report.html` offline. Follow each device back to the source rows in `units.csv` and `decisions.csv`. The example uses fictional data and includes an intentionally invalid comparison to illustrate pseudoreplication.
 
 ## Development
 

@@ -2,7 +2,7 @@
 
 **先换算，再判重，最后舍入。** 一个给 AI 助手用的科研表格清洗 Skill，附带可以单独运行的离线 Python 工具。拿到汇总表、数据字典和质控规则后，它把每项结果连接到原始单元格，让你能从清洗表往回检查。
 
-[清洗汇总表](skills/measure-ledger/SKILL.md) · [核对多表](skills/join-audit/SKILL.md) · [核对文献](skills/excerpt-check/SKILL.md) · [自造数据](skills/measure-ledger/assets/grid.csv) · [字段规则](skills/measure-ledger/references/rules.md) · [跨表示例](skills/measure-ledger/references/mapping.md) · [English](README.en.md)
+[清洗汇总表](skills/measure-ledger/SKILL.md) · [核对多表](skills/join-audit/SKILL.md) · [核对文献](skills/excerpt-check/SKILL.md) · [独立单位与统计](skills/unit-of-analysis/SKILL.md) · [自造数据](skills/measure-ledger/assets/grid.csv) · [字段规则](skills/measure-ledger/references/rules.md) · [跨表示例](skills/measure-ledger/references/mapping.md) · [English](README.en.md)
 
 | 原表中的两条记录 | 规范化后 | 程序怎么决定 |
 | --- | --- | --- |
@@ -68,6 +68,25 @@ python -B tests/compare_excerpts.py
 打开 `excerpt-example/report.html`，展开 E06 看原始字段，点 R00019 对照另一份摘录。19 条自造记录中保留 8 条、3 条为副本、8 条待核。保留项有 6 条能对应原句，2 条只有文献定位。上限、区间、误差与点值分列，方便复核及统计。
 
 [字段与换算表](skills/excerpt-check/assets/plan.json) · [原文定位与交付检查](skills/excerpt-check/references/evidence.md) · [三组方法对照](skills/excerpt-check/SUBMISSION.md)
+
+## 128 条读数，究竟有多少个独立样本？
+
+同一台设备的 8 条技术读数共用一套硬件。把它们当成 8 台设备会让均值差看起来比实际更精确。[Unit of Analysis](skills/unit-of-analysis/SKILL.md) 把读数、设备和比较逐级对齐。这个自造例子里两种算法使用相同的 128 条有效读数。
+
+| 分析口径 | 每组 n | 修订组减参照组 | 95% 区间 |
+| --- | ---: | ---: | ---: |
+| 每条读数独立，错误示范 | 64 | 0.60 mV | [0.305, 0.895] mV |
+| 每台设备独立 | 8 | 0.60 mV | [−0.359, 1.559] mV |
+
+设备层面的区间包含零。把技术读数增加一倍，设备数不变，区间仍然相同。这个扩展需单独准备 [NumPy 和 SciPy](skills/unit-of-analysis/references/input.md)，XLSX 另需 openpyxl。其他三个工具仍可仅用标准库运行。
+
+```sh
+python -B skills/unit-of-analysis/scripts/units.py demo unit-example
+python -B skills/unit-of-analysis/scripts/units.py verify skills/unit-of-analysis/assets/calibration.json unit-example
+python -B skills/unit-of-analysis/scripts/compare_example.py
+```
+
+打开 `unit-example/report.html`。悬停查看每台设备的数值，按 `units.csv` 的原始记录号在 `decisions.csv` 核对换算与去向。参见[分析计划](skills/unit-of-analysis/assets/calibration.json)、[统计方法](skills/unit-of-analysis/references/methods.md)和[示例对照](skills/unit-of-analysis/SUBMISSION.md)。
 
 ## 复核与贡献
 

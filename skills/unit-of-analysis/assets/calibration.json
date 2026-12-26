@@ -1,0 +1,48 @@
+{
+  "case_id": "calibration-example",
+  "source": {
+    "path": "readings.csv",
+    "expected_rows": 131
+  },
+  "unit_key": [
+    "device"
+  ],
+  "basis": "A separately assembled device is the independent unit. Eight technical readings share one device and setting.",
+  "record_key": [
+    "device",
+    "reading"
+  ],
+  "duplicates": "collapse_exact",
+  "replicates": "mean",
+  "design": "independent",
+  "group": "setting",
+  "groups": [
+    "reference",
+    "revised"
+  ],
+  "missing": [
+    "",
+    "NA",
+    "-999"
+  ],
+  "max_loss": 0.2,
+  "outcomes": [
+    {
+      "field": "voltage",
+      "label": "Output voltage",
+      "unit": "mV",
+      "unit_field": "scale",
+      "convert": {
+        "V": 1000
+      },
+      "bounds": [
+        0,
+        200
+      ],
+      "method": "mean",
+      "important": 0.5
+    }
+  ],
+  "confidence": 0.95,
+  "seed": 2601
+}
