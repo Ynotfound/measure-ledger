@@ -1,0 +1,35 @@
+{
+  "path": [
+    "data",
+    "rows"
+  ],
+  "mode": "exact",
+  "scope": "all",
+  "required": [
+    "status",
+    "sources"
+  ],
+  "columns": {
+    "id": "extraction_id",
+    "status": "decision",
+    "ref": "row_ref",
+    "representative": "kept_id",
+    "evidence": "source_status",
+    "citation": "position",
+    "rules": "rule_codes",
+    "issues": "review_codes",
+    "key.paper": "paper_id",
+    "key.place": "locator",
+    "key.metric": "metric",
+    "key.panel": "specimen",
+    "key.mode": "condition",
+    "key.run": "repeat",
+    "unit": "target_unit",
+    "kind": "type",
+    "value": "estimate",
+    "delta": "spread",
+    "low": "lower",
+    "high": "upper",
+    "bound": "threshold"
+  }
+}

@@ -35,8 +35,33 @@ python -B scripts/excerpts.py verify assets/plan.json sample-check
 
 E08、E09 分别为 460.041 和 460.042 W/m²，显示均为 460.0 W/m²。两个原数并不相同，缺少原文时均待核。E07 的读数正确，条件却与给定定位不符。E04 与 E19 各有一条错误的同组摘录，依原文得以保留。
 
-最终示例保留 8 条，其中 6 条与原文片段一致，2 条仅有来源定位。另有 3 条副本、8 条待核。完整仓库中运行 `python -B tests/compare_excerpts.py` 可复算三组差异。新模块 76 项测试通过，含 256 组有理数换算、240 段随机温度与原句位置检查。Windows 和 Linux 生成的十个示例文件逐字节一致。
+最终示例保留 8 条，其中 6 条与原文片段一致，2 条仅有来源定位。另有 3 条副本、8 条待核。完整仓库中运行 `python -B tests/compare_excerpts.py` 可复算三组差异。
+
+### 原表复核
+
+表格里的单位常在表头。为每格手写一份数值和单位，既费时又容易把待核摘录抄回证据。[涂层研究示例](assets/coating-source.csv)用一张含小数逗号、复合单位、独立重复和未决脚注的虚构原表，配一张含 29 条记录的[摘录表](assets/coating-extract.csv)。[索引](assets/table-index.json)只填写哪些列代表行标、条件和指标。程序独立读取 6 行、3 个指标，共 18 格。温度和热通量从表头读单位，发射率从同一行的 Scale 列读单位。
+
+```sh
+python -B scripts/excerpts.py run assets/table-plan.json coating
+python -B scripts/excerpts.py verify assets/table-plan.json coating
+python -B scripts/handoff.py assets/table-plan.json rows.json assets/table-handoff.json --export-rows
+```
+
+在 `coating/report.html` 查看 C04 与 C05。两条都指向 p6/T2/A1 的第 1 次重复。原格写 46,0041 mW/cm²。乘 10 得 460.041 W/m²，与 C05 的 0.460041 kW/m² 相同。C04 的 460.042 W/m² 恰好属于第 2 次重复，按一位小数显示却看不出差别。两次实验分别保留。对 C21，原格有未解析的脚注星号，不能直接当作 94 W/m² 使用。`rows.json` 是按字段映射准备的草稿数组，仅对保留项填写统计值。合成实际答案后，用同一映射复核交付结果。
+
+[新对照](https://github.com/Ynotfound/measure-ledger/blob/main/tests/compare_excerpt_tables.py)在第一次运行前固定每条 ID 的处置和代表 ID，两个条件保留相同摘录、单位、上下文与分组规则，只切换是否核对原表。
+
+| 方法 | 处置与代表 ID 都相符 | 本应待核却进入统计表 | 保留 / 副本 / 待核 |
+| --- | ---: | ---: | ---: |
+| 精确换算和定位分组 | 17 / 29 | 6 | 14 / 2 / 13 |
+| 再核对独立原表 | 29 / 29 | 0 | 13 / 3 / 13 |
+
+两组的待核数量相同，但具体条目不同。前者误收 C09、C19、C21、C23、C24、C25，也把有原文支持的 C02 等条目留在待核区。后者保留的 13 条均能定位到原格，另有 4 处原格读数无法确认、1 处原格没有对应摘录。请对照本次任务决定后者是否漏抽。
+
+在仓库根目录运行 `python -B tests/compare_excerpt_tables.py` 复算上表，运行 `python -B tests/scale_excerpt_tables.py` 生成另一组数据。后者对 2,000 次合成测量各生成一条正确摘录、一条误差被舍入掩盖的摘录和一条等价副本。按整数构造的独立参考逐行检查，6,000 条中三类各 2,000 条，CSV 与 JSON 统计表都只含有效读数。
+
+文献工具有 111 项测试通过，包括 [35 项新增验证](https://github.com/Ynotfound/measure-ledger/blob/main/tests/test_excerpt_tables.py) 与76 项既有回归测试。检查涵盖 256 组有理数换算、240 段随机温度与原句位置、原表行列置换、列标改变、双重单位冲突、文件边界、回填错误与证据定位。相同输入在 Windows 和 Linux 生成的两套十文件报告与 29 行映射数组分别逐字节一致。原有 19 行示例的十个产物与本次修订前相同。
 
 上述结果只反映自造材料。没有使用官方固定案例或预写正式答案，没有据此推断相对平台基础 Agent 的收益。原文的真实性、OCR、校准、实验等价性及论文之间的科学冲突仍要由材料和领域判断决定。
 
-作品由 OpenAI Codex 协助制作，按 MIT 许可公开。制作记录限于本题公开说明、独立项目工作台中的实际操作和结果，工作路径使用占位符。不含私人会话或真实论文数据。如需反馈，请在仓库提交最小合成示例、预期处置与复现命令。
+本次扩展的方案设计、代码、合成样例、测试与文字由 OpenAI Codex 完成，按 MIT 许可公开。制作记录限于本题公开说明、独立项目工作台中的实际操作和结果，含这次修订时读取的既有公开版本，工作路径使用占位符。不含私人会话或真实论文数据。如需反馈，请在仓库提交最小合成示例、预期处置与复现命令。

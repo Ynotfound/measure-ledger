@@ -1,6 +1,6 @@
 ---
 name: excerpt-check
-description: "核实从论文、表格和附录摘录的测量记录。用于按来源解释数字格式、换算单位和误差、区分重复摘录与独立实验、逐行定位冲突，并核对交付表。Use for normalizing measurements extracted from papers and checking units, inequalities, uncertainty and duplicate extractions against source passages."
+description: "核实从论文、表格和附录摘录的测量记录。用于按来源解释数字格式、换算单位和误差、区分重复摘录与独立实验、逐行定位冲突，并核对交付表。Use for normalizing measurements extracted from papers and checking units, inequalities, uncertainty and duplicate extractions against source passages and original CSV or TSV tables."
 ---
 
 # Excerpt Check · 文献摘录核对
@@ -32,8 +32,8 @@ python3 -B "$S/scripts/excerpts.py" verify plan.json check-01
 
 普通环境将 `S` 指向本目录。在工作副本上运行，每次选一个新输出目录。
 
-1. 对不同工具导出的列名建立 `columns`。用每源或逐行的数字区域规则解析原始字符串，明确允许的小数点、分位、指数、单位和有效范围。若表格嵌套、横向排列或单位在表头，先用一个可重跑的适配脚本展开成长表。保留原始坐标及单位继承证据，分别统计展开前后的行数与单元格数。
-2. [摘录对照](references/evidence.md)支持用可独立定位的文字核实数值。用原文件或其可核对文本层生成定位表。切勿从抽取值反向拼造引文。若只有定位信息，保留 `locator_only`，若必须核对原文则采用 `required` 并说明缺口。核实上标、符号、脚注和 OCR 错误，必要时回看渲染页。
+1. 对不同工具导出的列名建立 `columns`。用每源或逐行的数字区域规则解析原始字符串，明确允许的小数点、分位、指数、单位和有效范围。若摘录表嵌套、横向排列或单位在表头，先用一个可重跑的适配脚本展开成长表。保留原始坐标及单位继承证据，分别统计展开前后的行数与单元格数。
+2. [摘录对照](references/evidence.md)支持用原句或独立的 CSV、TSV 原表核实数值。原表可直接按行标、条件列、测量列和表头单位回读，参见[原表索引](assets/table-index.json)。用原文件或其可核对文本层生成定位表。切勿从抽取值反向拼造引文。若只有定位信息，保留 `locator_only`，若必须核对原文则采用 `required` 并说明缺口。核实上标、符号、脚注和 OCR 错误，必要时回看渲染页。
 3. 检查 `ledger.jsonl` 的每次映射、单位、转换公式、精确值及规则。先按正确的语义换算，最后按交付要求舍入。`68 ± 1.8 °F` 的中心值要平移，误差只乘比例，得到 `20 ± 1 °C`。不得将 `<5` 写成点值 5，不得把缺失补成 0。
 4. 检查 `groups.json` 和 `review.json`。按题定优先级裁决。原文只支持一个版本时，解释保留和退回的依据。原文本身冲突时保留各版与差异，不按多数、先后或平均值强行裁决。若任务优先级与脚本不同，保留中间记录，单列有编号的调整规则并重新对账。
 
@@ -41,7 +41,7 @@ python3 -B "$S/scripts/excerpts.py" verify plan.json check-01
 
 按实际契约输出。若要全量明细，按原序返回每个 ID 及其状态、规范值或空值、证据、规则、保留记录 ID 与不确定性。若要求唯一观测，给出可用子集并另附副本关系及待核清单。在摘要中区分抽取总数、观测组、保留数、副本数和待核数。多条问题码可以落在同一行。
 
-核实 `输入行数 = 保留 + 副本 + 待核`。取一组换算、一个冲突和一条缺值反向定位，重新验算。将最后写入的文件再读回来核对 ID 集、顺序、数值类型、标点、单位、精度、证据路径与必需字段。对已映射的表可用 [交付复核脚本](references/evidence.md#交付表)。若环境要求 `/app/output/result.json`，该文件必须含全部原契约字段。工具的 `report.json` 仅是中间审计资料。
+核实 `输入行数 = 保留 + 副本 + 待核`。取一组换算、一个冲突和一条缺值反向定位，重新验算。将最后写入的文件再读回来核对 ID 集、顺序、数值类型、标点、单位、精度、证据路径与必需字段。按[交付字段示例](assets/table-handoff.json)重写映射。可用 `handoff.py` 的 `--export-rows` 生成含证据坐标、规则和待核原因的中间数组，再按本次契约嵌入结果。移除该选项，按[交付复核说明](references/evidence.md#交付表)检查最终文件。若环境要求 `/app/output/result.json`，该文件必须含全部原契约字段。工具的 `report.json` 仅是中间审计资料。
 
 说明哪些项目完成、部分完成或当前材料无法判断。写出缺少的证据及人工接手位置。工作副本含原始摘录和引用，依授权范围保留。不要公开未授权的原文、个人信息或会话。
 
@@ -52,3 +52,13 @@ python3 -B "$S/scripts/excerpts.py" demo sample-check
 ```
 
 打开 `sample-check/report.html`。第 E06 条录成 4 °C，原句是 −4 °C。另一份摘录 E19 的 269.15 K 可回到同一原值。19 条里保留 8 条、3 条为副本、8 条待核。两条保留项只有文献定位，整体状态为 `partial`。这些数字只描述随附虚构样例。
+
+若材料还包含一份独立原表，可先试第二个合成示例。
+
+```sh
+python3 -B "$S/scripts/excerpts.py" run "$S/assets/table-plan.json" table-check
+python3 -B "$S/scripts/excerpts.py" verify "$S/assets/table-plan.json" table-check
+python3 -B "$S/scripts/handoff.py" "$S/assets/table-plan.json" rows.json "$S/assets/table-handoff.json" --export-rows
+```
+
+在 `table-check/report.html` 查 C04。原表第 2 行第 6 列为 `46,0041`，单位在表头。换算得 460.041 W/m²，与摘录的 460.042 W/m² 显示相同。两者的精确值不同，C04 待核，C05 与原表一致。29 条中 13 条保留、3 条副本、13 条待核。A1 的两次重复各自保留。示例的 `rows.json` 只是一组行，不能替代按实际契约组装的完整结果。

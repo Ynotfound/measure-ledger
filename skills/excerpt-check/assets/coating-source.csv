@@ -1,0 +1,8 @@
+Site,Panel,Exposure,Repeat,Surface (K),Flux [mW/cm²],Emissivity,Scale,Comment
+A1,A-01,in shade,1,"269,15","46,0041","92,5",%,steady
+A1,A-01,in shade,2,"269,15","46,0042","0,924",1,repeat
+A2,B,sun,1,"293,15(25)","<0,50","97,2",%,spread is SD
+A3,B,in shade,1,"[281,65;284,15]","1,2 × 10²",—,%,overnight
+A4,C,sun,1,"301,15","9,4*","89,0",%,"* correction
+unresolved"
+A5,D,sun,1,"293,15","−1,5","75,0",permille,check scale

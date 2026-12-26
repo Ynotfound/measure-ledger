@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from ex_io import loads, shape, require, text, MAX_ROWS
 from ex_rules import canonical
+from ex_tables import index_tables, unpack_index
 from ex_values import LANG, Invalid
 
 
@@ -14,10 +15,11 @@ class Evidence:
         self.readings = {}
         self.used = set()
         self.required = False
+        self.tables = []
         if not rules.evidence:
             return
         self.required = rules.evidence["policy"] == "required"
-        items = loads(files.read(rules.evidence["file"]))
+        items, tables = unpack_index(loads(files.read(rules.evidence["file"])))
         require(type(items) is list and len(items) <= MAX_ROWS, "expected anchor array")
         spans = {}
         reserved = {x["file"] for x in rules.sources} | {files.plan_name, rules.evidence["file"]}
@@ -58,6 +60,10 @@ class Evidence:
                 item["error"] = "E01.unavailable_text"
                 item["detail"] = type(e).__name__
 
+        if tables:
+            reserved.update(ref["file"] for ref in items)
+            self.tables = index_tables(self, files, rules, tables, reserved)
+
     def compare(self, key, reading, flags):
         if key is None:
             return {"status": "unlinked"}
@@ -79,7 +85,13 @@ class Evidence:
         other = self.readings[tag]
         if reading != other:
             flags.append("E03.kind_mismatch" if reading.kind != other.kind else "E03.value_mismatch")
-            return {"status": "mismatch", "anchor": tag}
+            result = {"status": "mismatch", "anchor": tag}
+            item = self.items[tag]
+            if "column" in item and reading.kind == other.kind:
+                c = item["conversion"]
+                if reading.encoded(c["places"])["display"] == c["result"]["display"]:
+                    result["rounding_collision"] = True
+            return result
         return {"status": "matched", "anchor": tag}
 
 

@@ -187,5 +187,8 @@ def audit(plan):
         "different_readings": sum(g["different_values"] for g in compared),
         "identity": rules.key_fields, "rules": MEANING,
     }
+    if refs.tables:
+        report["source_tables"] = refs.tables
+        report["rules"] = MEANING | {"E01": "Read a bounded source span or an independent table cell and its unit"}
     return {"report": report, "measurements": kept, "review": review,
             "groups": compared, "ledger": ledger, "anchors": refs.items, "changes": changes}

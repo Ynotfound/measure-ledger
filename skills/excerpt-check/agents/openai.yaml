@@ -1,4 +1,4 @@
 interface:
   display_name: "Excerpt Check"
-  short_description: "Check measurements against cited source passages"
-  default_prompt: "Use $excerpt-check to compare extracted measurements with the cited text, preserving units, uncertainty and every source row."
+  short_description: "Check measurements against cited passages and original tables"
+  default_prompt: "Use $excerpt-check to compare extracted measurements with the cited text or paper table, preserving units, uncertainty and every source row."

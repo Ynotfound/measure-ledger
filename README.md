@@ -90,6 +90,18 @@ python -B tests/compare_excerpts.py
 
 [字段与换算表](skills/excerpt-check/assets/plan.json) · [原文定位与交付检查](skills/excerpt-check/references/evidence.md) · [三组方法对照](skills/excerpt-check/SUBMISSION.md)
 
+### 两个 460.0，哪一个来自原表？
+
+[虚构的涂层表](skills/excerpt-check/assets/coating-source.csv)把单位放在表头。A1 第一次重复的热通量为 46,0041 mW/cm²，第二次为 46,0042 mW/cm²。换算成 W/m² 后显示都是 460.0。若只按显示值核对，把两行对调也看不出来。
+
+```sh
+python -B skills/excerpt-check/scripts/excerpts.py run skills/excerpt-check/assets/table-plan.json coating-example
+python -B skills/excerpt-check/scripts/excerpts.py verify skills/excerpt-check/assets/table-plan.json coating-example
+python -B tests/compare_excerpt_tables.py
+```
+
+打开 `coating-example/report.html` 搜 C04，核对表头、行号、重复号和两个有理数。[原表索引](skills/excerpt-check/assets/table-index.json)没有填写任何待查数值。29 条自造摘录中，6 条本应待核的记录在只按位置和单位清洗时进了统计表。独立读取原表后，6 条都被隔离。[交付映射](skills/excerpt-check/references/evidence.md#交付表)还能按现有字段名准备和复核结果行。
+
 ## 128 条读数，究竟有多少个独立样本？
 
 同一台设备的 8 条技术读数共用一套硬件。把它们当成 8 台设备会让均值差看起来比实际更精确。[Unit of Analysis](skills/unit-of-analysis/SKILL.md) 把读数、设备和比较逐级对齐。这个自造例子里两种算法使用相同的 128 条有效读数。

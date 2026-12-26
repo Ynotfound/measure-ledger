@@ -1,0 +1,30 @@
+extraction,source,table_cell,tile,state,trial,quantity,reading,units
+C01,Q,p6/T2/A1,A,shade,1,temperature,4,°C
+C02,Q,p6/T2/A1,A,shade,1,temperature,-4,°C
+C03,Q,p6/T2/A1,A,shade,1,T_surface,269.15,K
+C04,Q,p6/T2/A1,A,shade,1,flux,460.042,W/m²
+C05,Q,p6/T2/A1,A,shade,1,flux,0.460041,kW/m²
+C06,Q,p6/T2/A1,A,shade,1,emissivity,0.925,1
+C07,Q,p6/T2/A1,A,shade,2,temperature,-4,°C
+C08,Q,p6/T2/A1,A,shade,2,flux,460.042,W/m2
+C09,Q,p6/T2/A1,A,sun,2,flux,460.042,W/m²
+C10,Q,p6/T2/A1,A,shade,2,emissivity,92.4,%
+C11,Q,p6/T2/A2,B,sun,1,temperature,68 ± 0.45,°F
+C12,Q,p6/T2/A2,B,sun,1,temperature,20 ± 0.45,°C
+C13,Q,p6/T2/A2,B,sun,1,flux,5,W/m²
+C14,Q,p6/T2/A2,B,sun,1,flux,<5,W/m²
+C15,Q,p6/T2/A2,B,sun,1,emissivity,97.2,%
+C16,Q,p6/T2/A3,B,shade,1,temperature,[8.5;11],°C
+C17,Q,p6/T2/A3,B,shade,1,temperature,11,°C
+C18,Q,p6/T2/A3,B,shade,1,flux density,1.2,kW/m²
+C19,Q,p6/T2/A3,B,shade,1,emissivity,0,%
+C20,Q,p6/T2/A4,C,sun,1,temperature,28,°C
+C21,Q,p6/T2/A4,C,sun,1,flux,94,W/m²
+C22,Q,p6/T2/A4,C,sun,1,emissivity,0.89,1
+C23,Q,p6/T2/A5,D,sun,1,flux,15,W/m²
+C24,Q,p6/T2/A5,D,sun,1,emissivity,75,%
+C25,Q,p6/T2/A6,E,sun,1,flux,27,W/m²
+C26,Q,p6/T2/A4,C,sun,1,emissivity,89,%
+C27,Q,p6/T2/A3,B,shade,1,flux,120,mW/cm²
+C28,Q,p6/T2/A1,A,shade,1,temperature,N/A,K
+C29,Q,p6/T2/A2,B,sun,1,flux,0.5,unknown

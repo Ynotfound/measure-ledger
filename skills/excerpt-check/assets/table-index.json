@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "tables": [
+    {
+      "file": "coating-source.csv",
+      "paper": "Q",
+      "prefix": "p6/T2/",
+      "key_column": "Site",
+      "context": {
+        "panel": "Panel",
+        "mode": "Exposure",
+        "run": "Repeat"
+      },
+      "numbers": "comma",
+      "measures": [
+        {
+          "column": "Surface (K)",
+          "metric": "temperature"
+        },
+        {
+          "column": "Flux [mW/cm²]",
+          "metric": "flux"
+        },
+        {
+          "column": "Emissivity",
+          "metric": "emissivity",
+          "unit_column": "Scale"
+        }
+      ]
+    }
+  ]
+}

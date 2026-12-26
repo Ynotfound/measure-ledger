@@ -99,6 +99,18 @@ Open `excerpt-example/report.html`. Expand E06 to see the original fields, then 
 
 The [example plan](skills/excerpt-check/assets/plan.json) controls field aliases, grouping keys, decimal conventions and rational unit conversions. Uncertainty widths scale without a temperature offset. A bound such as `<5` gets its own column. Use `measurements.json` for exact values and `ledger.jsonl` for the complete history.
 
+### Which 460.0 belongs to this run?
+
+In the [fictional coating table](skills/excerpt-check/assets/coating-source.csv), the first two flux readings use a decimal comma and the unit sits in the header. They convert to 460.041 and 460.042 W/m². Both display as 460.0. A review based on the rounded column alone would miss a swap.
+
+```sh
+python -B skills/excerpt-check/scripts/excerpts.py run skills/excerpt-check/assets/table-plan.json coating-example
+python -B skills/excerpt-check/scripts/excerpts.py verify skills/excerpt-check/assets/table-plan.json coating-example
+python -B tests/compare_excerpt_tables.py
+```
+
+Find C04 in `coating-example/report.html` to compare the two exact fractions. The [index](skills/excerpt-check/assets/table-index.json) names the row key and columns without supplying a single measurement. In this 29-row example, six records slated for review reached the statistics table with locator-only cleaning. Checking the independent original caught all six. [Map output fields](skills/excerpt-check/assets/table-handoff.json) to prepare an intermediate array and verify it after assembly.
+
 ## How many independent samples are in 128 readings?
 
 In the [Unit of Analysis](skills/unit-of-analysis/SKILL.md) example, each device contributes eight readings. Treating the readings as independent yields a nominal 95% interval of [0.305, 0.895] mV. The device-level interval is [−0.359, 1.559] mV, with eight devices per arm. Both analyses estimate a difference of 0.60 mV. Doubling every technical reading leaves the device-level result unchanged.

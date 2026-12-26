@@ -71,6 +71,16 @@ def pretty(c):
 
 def quote(ref):
     s = f'<p class="light">{h(ref["file"])} · 第 {ref["line"]} 行</p>'
+    if "column" in ref:
+        first, last = ref["lines"]
+        loc = str(first) if first == last else f"{first}–{last}"
+        unit = f'单位列 {h(ref["unit_column"])} = {h(ref["raw_unit"])}' if ref["unit_column"] else "单位取自表头"
+        s = (f'<p class="light">{h(ref["file"])} · 第 {loc} 行 · 第 {ref["column_number"]} 列</p>'
+             f'<blockquote>{h(ref["row"]["column"])} = {h(ref["row"]["raw"])} · '
+             f'{h(ref["column"])}　<mark>{h(ref["excerpt"])}</mark>　{unit}</blockquote>')
+        s += "<p>" + " · ".join(h(k) + " " + h(v) for k, v in ref["identity"].items()) + "</p>"
+        if "conversion" in ref:
+            s += f'<p>原表换算　{pretty(ref["conversion"])}　<code>{h(ref["conversion"]["result"]["exact"])}</code></p>'
     if "text" in ref:
         i, j = ref["span"]
         raw = ref["text"]
@@ -101,6 +111,9 @@ def card(r, group, refs):
         view.append(f'<p>并入 {h(r["representative"])}，原行已保留。</p>')
     if "anchor" in src:
         view.append(quote(refs[src["anchor"]]))
+        if src.get("rounding_collision"):
+            exact = r["conversion"]["result"]["exact"]
+            view.append(f'<p class="review">舍入后相同，精确值不同。摘录换算为 <code>{h(exact)}</code>。</p>')
     if "nearby" in src:
         view.append("<p>同一位置有其他条件下的记录。以下仅供辨认。</p>")
         view.extend(quote(refs[tag]) for tag in src["nearby"][:2])
@@ -127,6 +140,7 @@ def render(result):
     n, total, matched = report["rows"], report["kept"], report["source_backed"]
     tally = {"keep": total, "review": report["review"], "copy": report["copies"]}
     labels = {"complete": "逐条核对完毕", "partial": "仍有项目待核", "no_result": "无可用测量"}
+    material = "原表或原句" if report.get("source_tables") else "原句"
     page = [
         '<!doctype html><html lang="zh-CN"><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -134,7 +148,7 @@ def render(result):
         f'<title>摘录核对 · {h(report["case_id"])}</title><style>{CSS}</style>',
         '<main id="top"><header><small>EXCERPT CHECK　/　摘录核对</small>',
         f'<h1>{h(report["case_id"])}</h1><p>{labels[report["status"]]} · 原始摘录 {n} 条</p>',
-        f'<p>保留的 {total} 条测量中，{matched} 条与所给原句一致，{total - matched} 条只有定位。</p>',
+        f'<p>保留的 {total} 条测量中，{matched} 条与所给{material}一致，{total - matched} 条只有定位。</p>',
         '<nav aria-label="跳转到分组">',
     ]
     page.extend(f'<a class="{k}" href="#{k}"><b>{tally[k]}</b>{LABELS[k]}</a>' for k in LABELS)
@@ -146,6 +160,11 @@ def render(result):
     if report["empty_tables"] or report["unused_anchors"]:
         page.append(f'<p>空输入表 {len(report["empty_tables"])} 份，未引用的原文定位 '
                     f'{len(report["unused_anchors"])} 处。详见 report.json。</p>')
+    if report.get("source_tables") and report["unused_anchors"]:
+        page.append('<details><summary>展开前 20 处未引用的原始记录</summary>')
+        for tag in report["unused_anchors"][:20]:
+            page.append(quote(result["anchors"][tag]))
+        page.append('</details>')
     for k in LABELS:
         page.append(f'<section id="{k}"><h2>{LABELS[k]} · {tally[k]}</h2>')
         page.extend(card(r, groups.get(r["group"], {}), result["anchors"])
