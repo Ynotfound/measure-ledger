@@ -2,7 +2,7 @@
 
 ## 输入
 
-`ledger.py run TABLE RULES NEW_DIR` 读取一张长表和一个 UTF-8 JSON 规则对象。输入表中一条记录表示一个观测值。宽表或多表先[按源坐标展开](mapping.md)。输出目录须为新的独立路径。`ledger.py check DIR --table TABLE --rules RULES` 用当前安装的代码重放，可同时对照外部原表、规则的字节。检查只读，不执行证据目录中的代码。
+`ledger.py run TABLE RULES NEW_DIR` 读取一张长表和一个 UTF-8 JSON 规则对象。输入表中一条记录表示一个观测值。标量宽表或多表可直接使用[宽表入口](wide.md)。复杂形态先[按源坐标展开](mapping.md)。输出目录须为新的独立路径。`ledger.py check DIR --table TABLE --rules RULES` 用当前安装的代码重放，可同时对照外部原表、规则的字节。检查只读，不执行证据目录中的代码。
 
 - CSV / TSV 使用首行原列名，显式严格解码。默认 UTF-8，自动接收 UTF-8 BOM。`encoding` 还支持 `utf-8`、`utf-8-sig`、`utf-16`（带 BOM）、`gb18030` 和 `cp1252`。`delimiter` 可为逗号、分号、制表符或竖线。解析器保留前导零和跨行引用，遇到重名表头、断列、空物理行或坏引号就停止。明确其含义后再在适配脚本中处理。
 - JSON 是 UTF-8 对象数组，字段为字符串、数字或 null。数字词法保留为文本用于比较，原文件保留不变。不要把已损失精度的 float 传给直接调用的 Python 接口。分隔符和编码配置仅适用于分隔表。

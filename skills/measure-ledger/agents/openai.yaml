@@ -1,4 +1,4 @@
 interface:
   display_name: "Measure Ledger"
-  short_description: "Clean published measurements with a reversible audit trail"
+  short_description: "Reconcile wide and long tables with a cell-level audit trail"
   default_prompt: "Use $measure-ledger to reconcile this published table with its dictionary and report exceptions without guessing missing values."

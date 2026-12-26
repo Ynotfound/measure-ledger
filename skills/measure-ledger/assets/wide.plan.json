@@ -1,0 +1,200 @@
+{
+  "rules": {
+    "basis": "Fictional bulletin A and errata table B, first quarter. One quantity per zone, quarter, statistic and metric.",
+    "keys": [
+      "zone",
+      "quarter",
+      "stat"
+    ],
+    "key_rules": {
+      "quarter": {
+        "allowed": [
+          "2025-Q1"
+        ]
+      },
+      "stat": {
+        "allowed": [
+          "mean",
+          "peak"
+        ]
+      }
+    },
+    "source": "cell",
+    "metric": "indicator",
+    "value": "reading",
+    "unit": "uom",
+    "flag": "flag",
+    "flags": {
+      "P": "pass",
+      "W": "warn",
+      "X": "exclude"
+    },
+    "aliases": {
+      "mean_power": "load"
+    },
+    "missing": {
+      "—": "withheld",
+      "ND": "not_detected"
+    },
+    "metrics": {
+      "load": {
+        "basis": "Synthetic codebook P1. Power in kW, 0 through 15000. -999 means no reading.",
+        "missing": {
+          "-999": "not_recorded"
+        },
+        "target": "kW",
+        "units": {
+          "MW": "1000",
+          "W": "1/1000"
+        },
+        "inline": true,
+        "lower": "0",
+        "upper": "15000",
+        "places": 1
+      },
+      "utilization": {
+        "basis": "Synthetic codebook U1. Convert an explicit fraction to percent. Reject outside 0 through 100.",
+        "target": "%",
+        "units": {
+          "1": "100"
+        },
+        "lower": "0",
+        "upper": "100",
+        "range_action": "exclude"
+      },
+      "loss": {
+        "basis": "Synthetic codebook L1. Percent of generated energy lost. Unpublished entries are blank.",
+        "target": "%",
+        "lower": "0",
+        "upper": "100"
+      }
+    }
+  },
+  "sheets": [
+    {
+      "id": "bulletin",
+      "bind": {
+        "zone": {
+          "column": "区号"
+        },
+        "quarter": {
+          "literal": "2025-Q1"
+        },
+        "flag": {
+          "column": "QC"
+        }
+      },
+      "ignore": {
+        "备注": "A heading note. Narrative only, no measurements."
+      },
+      "measures": [
+        {
+          "column": "峰值 kW",
+          "bind": {
+            "indicator": {
+              "literal": "load"
+            },
+            "stat": {
+              "literal": "peak"
+            },
+            "uom": {
+              "literal": "kW"
+            }
+          },
+          "basis": "A header P2, maximum power"
+        },
+        {
+          "column": "均值/MW",
+          "bind": {
+            "indicator": {
+              "literal": "mean_power"
+            },
+            "stat": {
+              "literal": "mean"
+            },
+            "uom": {
+              "literal": "MW"
+            }
+          },
+          "basis": "A header P1, mean power"
+        },
+        {
+          "column": "利用率",
+          "bind": {
+            "indicator": {
+              "literal": "utilization"
+            },
+            "stat": {
+              "literal": "mean"
+            },
+            "uom": {
+              "literal": "1"
+            }
+          },
+          "basis": "A header U1, reported as fraction"
+        }
+      ]
+    },
+    {
+      "id": "supplement",
+      "bind": {
+        "zone": {
+          "column": "zone"
+        },
+        "quarter": {
+          "column": "period"
+        },
+        "flag": {
+          "column": "qc"
+        }
+      },
+      "measures": [
+        {
+          "column": "avg~k/W",
+          "bind": {
+            "indicator": {
+              "literal": "load"
+            },
+            "stat": {
+              "literal": "mean"
+            },
+            "uom": {
+              "column": "u"
+            }
+          },
+          "basis": "B field P1. The unit is given in column u"
+        },
+        {
+          "column": "rate",
+          "bind": {
+            "indicator": {
+              "literal": "utilization"
+            },
+            "stat": {
+              "literal": "mean"
+            },
+            "uom": {
+              "literal": "%"
+            }
+          },
+          "basis": "B field U1, mean utilization"
+        },
+        {
+          "column": "loss",
+          "bind": {
+            "indicator": {
+              "literal": "loss"
+            },
+            "stat": {
+              "literal": "mean"
+            },
+            "uom": {
+              "literal": "%"
+            }
+          },
+          "basis": "B field L1, energy loss"
+        }
+      ]
+    }
+  ]
+}

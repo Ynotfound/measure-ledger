@@ -1,6 +1,6 @@
 ---
 name: measure-ledger
-description: 用于按数据字典、指标单位和质控工单清洗科研汇总表。区分零与缺测，识别跨表重复和冲突，保留原值、逐格来源、换算证据并复核报告。Use for audited cleaning of published numerical tables, especially mixed units, censored readings and conflicting copies.
+description: 用于按数据字典、指标单位和质控工单清洗一张或多张科研汇总表，可将宽表展开并按原格复核。区分零与缺测，识别跨表重复和冲突，保留原值、逐格来源、换算证据并复核报告。Use for audited cleaning of published wide or long numerical tables, especially mixed units, censored readings and conflicting copies.
 ---
 
 # Measure Ledger · 科研表格清洗
@@ -21,7 +21,15 @@ mkdir -p /app/work /app/output
 python3 -B "$S/scripts/contract.py" inspect /input/case.json
 ```
 
-`inspect` 只列布局和字段提示。仍须直接查看原始 `output_contract` 以及数据、工单、规则和说明。若输入嵌在 JSON、多个表、宽表或转录文本中，先在工作区写一个小型适配脚本，把每个应处理的单元格映到稳定坐标。见 [映射与复核](references/mapping.md)。尽早保存可复跑的阶段性结果，并标出未完成部分。
+`inspect` 只列布局和字段提示。仍须直接查看原始 `output_contract` 以及数据、工单、规则和说明。先按实际表形选择入口。尽早保存可复跑的阶段性结果，并标出未完成部分。
+
+| 实际材料 | 优先操作 |
+| --- | --- |
+| 每行一个观测 | 先核对键和规则，运行 `ledger.py`。若需跨文件判重，统一列约定再合并，并保留文件标识和原位置 |
+| 一行有多个单值测量，或多张表需要一起去重 | 先用 `wide.py inspect A=原表.csv B=补表.json` 核对字段和空白，按[宽表指南](references/wide.md)建立本次计划。运行 `wide.py run plan.json 新目录 A=原表.csv B=补表.json`。用 `cells.jsonl` 交叉核对原格和去向，按 `columns.json` 复核分母 |
+| 嵌套材料、复合格、表头多级、需裁定来源或纠正已证实的存储故障 | 在工作区保留本次可执行的读取、拆分和裁决脚本。按[映射与复核](references/mapping.md)给每个分量独立坐标，再使用兼容的步骤 |
+
+先把一个正常值、一个缺失值和一个边界情形从原文追到最终交付字段，逐项核对字典和工单，材料中没有的情形如实注明。随后在全量上执行，勿把核查用的小样当成全量。证据能确定存储或编码错误时，按要求记录原始文本、修复依据、可逆操作和结果。不唯一时保留原文及未决原因。
 
 ## 按工单做决定
 
@@ -36,6 +44,7 @@ python3 -B "$S/scripts/contract.py" inspect /input/case.json
 
 ```sh
 python3 -B "$S/scripts/demo.py"
+python3 -B "$S/scripts/demo_wide.py"
 python3 -B "$S/scripts/ledger.py" run "$S/assets/grid.csv" "$S/assets/grid.rules.json" audit-example
 python3 -B "$S/scripts/ledger.py" check audit-example --table "$S/assets/grid.csv" --rules "$S/assets/grid.rules.json"
 ```
@@ -52,4 +61,4 @@ python3 -B "$S/scripts/ledger.py" check audit-example --table "$S/assets/grid.cs
 python3 -B "$S/scripts/contract.py" check /input/case.json /app/output/result.json
 ```
 
-这个检查只核对顶层字段和标识。契约是自然语言时，用 `--fields` 后列出真实字段，另行检查嵌套结构、有效性及附件存在性。若有缺材料、不可判断或执行失败，分别报告原因与影响范围，保留能复核的结果。空表、损坏文件、编码不明或写入权限不足时停止相应步骤，不能用空表代表成功。
+这个检查只核对顶层字段和标识。契约是自然语言时，用 `--fields` 后列出真实字段，另行检查嵌套结构、有效性及附件存在性。若有缺材料、不可判断或执行失败，分别报告原因与影响范围，保留能复核的结果。对照每条输出约定检查数值、单位、顺序、字段类型、文件引用及范围。未要求统计或制图时，也说明哪些键与分母可用，哪些缺测、冲突或精度限制会阻碍比较。空表、损坏文件、编码不明或写入权限不足时停止相应步骤，不能用空表代表成功。

@@ -21,6 +21,25 @@ python -B skills/measure-ledger/scripts/demo.py
 
 The two-quarter grid bulletin is entirely synthetic. One check replaces a source coordinate with a repeated one, leaving the total unchanged. Another edits a saved measurement. Both checks should detect the changes.
 
+## Can two identical zeros be in the wrong places?
+
+One row reports both mean and peak power as zero. Swap the statistic labels and every source coordinate, value and count still matches. The [wide-table adapter](skills/measure-ledger/scripts/wide.py) checks the declared field bindings too. Try three independent edits and an unchanged control.
+
+```sh
+python -B skills/measure-ledger/scripts/demo_wide.py
+```
+
+To keep the files, run these commands from the repository root with a fresh destination. The two tables and the [mapping plan](skills/measure-ledger/assets/wide.plan.json) are fictional.
+
+```sh
+S=skills/measure-ledger
+A="$S/assets"
+python -B "$S/scripts/wide.py" run "$A/wide.plan.json" audit-wide "bulletin=$A/bulletin.csv" "supplement=$A/supplement.json"
+python -B "$S/scripts/wide.py" check audit-wide --plan "$A/wide.plan.json" --table "bulletin=$A/bulletin.csv" --table "supplement=$A/supplement.json"
+```
+
+The nine source rows contain 27 measurement cells. Follow the nine usable observations in `audit/clean.json` back to `cells.jsonl` by matching `source`. Look up `representative` to find their other copies. All four values in the loss column are missing, with one also excluded by QC. See the separate counts in `columns.json`. A successful replay establishes consistency with the chosen mapping. A subject expert still needs to verify that mapping against the codebook.
+
 ## Inspect the evidence
 
 ```sh
@@ -35,7 +54,7 @@ python -B skills/measure-ledger/scripts/ledger.py check audit-example --table sk
 
 To adapt the [sample rules](skills/measure-ledger/assets/grid.rules.json), name the actual grouping columns in `keys`, and specify the metric, value and unit columns. Set one target unit per metric. Each source unit maps to a factor or a pair `[factor, offset]`. Numeric strings may be exact fractions. Supply explicit missing tokens, range actions and QC mappings. Unsupported values go to review. The code does not infer a population, impute data or prove the source is correct.
 
-The CLI accepts one observation per row in CSV, TSV or a JSON array of records. Use a separate adapter for wide tables and compound cells. Keep the original document and the coordinates of every extracted value. Read the [field guide](skills/measure-ledger/references/rules.md) for details. Generate a new destination for a fresh run. Review pending observations even after a successful integrity check.
+Use `ledger.py` for one observation per row and `wide.py` for multiple scalar columns in CSV, TSV or JSON record arrays. Use a separate adapter for compound cells. Keep the original document and the coordinates of every extracted value. Read the [field guide](skills/measure-ledger/references/rules.md) for details. Generate a new destination for a fresh run. Review pending observations even after a successful integrity check.
 
 ## When a join reverses a comparison
 

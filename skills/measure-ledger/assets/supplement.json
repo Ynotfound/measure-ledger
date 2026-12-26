@@ -1,0 +1,6 @@
+[
+  {"zone":" 001 ","period":"2025-Q1","avg~k/W":620,"u":"kW","rate":50,"loss":null,"qc":"P"},
+  {"zone":"002","period":"2025-Q1","avg~k/W":40.042,"u":"kW","rate":95,"loss":" ","qc":"P"},
+  {"zone":"003","period":"2025-Q1","avg~k/W":"ND","u":"kW","rate":0,"loss":"","qc":"P"},
+  {"zone":"004","period":"2025-Q1","avg~k/W":1.25e1,"u":"hp","rate":67,"loss":null,"qc":"X"}
+]

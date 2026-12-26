@@ -20,6 +20,16 @@ python -B skills/measure-ledger/scripts/demo.py
 
 输出中 `equal_groups_rounded` 是按显示值判等的 3 组，`equal_groups_exact` 是真正等值的 2 组。程序还会故意改动临时副本中的一个读数，让你看到为什么只核对总行数会漏错。
 
+## 两个零值也会被放错位置
+
+一张自造公告的均值和峰值都为零。交换两个统计量标签后，原值、行数、来源坐标全部能对上。按[列映射](skills/measure-ledger/assets/wide.plan.json)回读时，可以查出均值被写成峰值。运行下面的对照，查看同一份日志上三种检查各能发现哪些错误。
+
+```sh
+python -B skills/measure-ledger/scripts/demo_wide.py
+```
+
+[多表指南](skills/measure-ledger/references/wide.md)演示如何展开 9 行里的 27 个测量格，再从结果找回原表。全空的列、不同单位的副本、被舍入掩盖的冲突都有单独记录。
+
 ## 在自己的表上运行
 
 把 [measure-ledger 目录](skills/measure-ledger)交给支持 Skill 的助手，或直接运行脚本。先用示例生成可逐条查看的证据目录。
@@ -31,7 +41,7 @@ python -B skills/measure-ledger/scripts/ledger.py check audit-example --table sk
 
 打开 `audit-example/clean.json` 看 6 条可用结果。`ledger.jsonl` 中有全部 18 条的原文和去向。`groups.json` 标记同键副本和冲突。`report.json` 按字段、问题类型和指标汇总，并列出需人工复核的记录。再次运行请使用新目录。
 
-处理自己的数据时替换表格和 [JSON 配置](skills/measure-ledger/assets/grid.rules.json)，在动手前核对键、单位、缺失定义和质控口径。支持长表 CSV、TSV 和 JSON。复杂日期、区间、宽表及来源优先级按数据工单写适配器。无证据的数字不会被自动补齐。软件只能检查你提供的规则和材料，无法证明原研究结论正确。
+处理自己的数据时替换表格和 [JSON 配置](skills/measure-ledger/assets/grid.rules.json)，在动手前核对键、单位、缺失定义和质控口径。支持 CSV、TSV 和 JSON 的长表与单值宽表。复杂日期、复合区间及特殊来源优先级按数据工单写适配器。无证据的数字不会被自动补齐。软件只能检查你提供的规则和材料，无法证明原研究结论正确。
 
 **隐私**　离线脚本不联网。证据目录含原始记录的副本，分享前请脱敏。使用外部助手时，数据的处理取决于该助手的配置。
 
