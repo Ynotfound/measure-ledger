@@ -1,0 +1,26 @@
+{
+  "rows": "/measurements",
+  "id": "source_id",
+  "take": "all",
+  "ordered": true,
+  "value_type": "number",
+  "fields": {
+    "/source_id": "/id",
+    "/value": "/converted/number",
+    "/unit": "/converted/unit",
+    "/key/zone": "/area",
+    "/state": "/outcome",
+    "/raw": "/as_printed",
+    "/issues": "/codes"
+  },
+  "states": {
+    "keep": "usable",
+    "duplicate": "copy"
+  },
+  "counts": {
+    "observations": "/quality/input_count",
+    "keep": "/quality/usable",
+    "conflict": "/quality/conflicts",
+    "missing": "/quality/missing"
+  }
+}

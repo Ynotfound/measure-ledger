@@ -10,6 +10,15 @@
 | `620 kW` 带警告，`0.62 MW` 通过质控 | 同为 620 kW | 按示例规则保留无警告的记录，保留两处原文 |
 | `40.041 kW` 和 `40.042 kW` | 显示时都为 40.0 kW | 原数不同，标记冲突并等待复核 |
 
+## 为什么修复一格要重查另一张表
+
+原公告写着 12 kW，副本写着 `13*`。去掉已证实的脚注后，两份数据发生冲突。原来可以使用的 12 kW 也应退出结果表。用[转录与交付检查](skills/measure-ledger/references/transcript.md)重跑下列自造例子，可以看到 6 处直接修复如何改变另外 2 条记录的去向，以及常见导出错误能否被逐项查出。
+
+```sh
+python -B skills/measure-ledger/scripts/demo_transcript.py
+python -B tests/scale_transcript.py
+```
+
 ## 一分钟复现
 
 Python 3.10+ 即可，零第三方依赖。下载仓库后，在根目录运行。示例只在临时目录操作，不调用任何在线模型。

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "daggers",
+    "table": "main",
+    "field": "reading",
+    "where": {
+      "page": "print",
+      "uom": "MW"
+    },
+    "undo": {
+      "note": "†"
+    },
+    "expect": 2,
+    "basis": "Synthetic print table, footnote 1. The dagger on MW entries marks a revised label."
+  },
+  {
+    "id": "asterisk",
+    "table": "main",
+    "field": "reading",
+    "where": {
+      "cell": "B:04",
+      "reading": "13*"
+    },
+    "undo": {
+      "note": "*"
+    },
+    "expect": 1,
+    "basis": "Synthetic copy margin B:04. The asterisk is a cross-reference."
+  },
+  {
+    "id": "escaped",
+    "table": "main",
+    "field": "reading",
+    "where": {
+      "page": "html"
+    },
+    "undo": {
+      "entity": "&lt;"
+    },
+    "expect": 1,
+    "basis": "Synthetic HTML import note H. One extra escape layer."
+  },
+  {
+    "id": "encoding",
+    "table": "main",
+    "field": "reading",
+    "where": {
+      "page": "legacy"
+    },
+    "undo": {
+      "utf8_as": "cp1252"
+    },
+    "expect": 2,
+    "basis": "Synthetic legacy export log L. UTF-8 cells decoded as Windows-1252 exactly once."
+  }
+]

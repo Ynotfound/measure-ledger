@@ -1,0 +1,13 @@
+cell,zone,quarter,indicator,reading,uom,flag,page
+A:01,N-01,2025-Q1,load,0.50†,MW,P,print
+B:02,N-01,2025-Q1,load,500,kW,P,copy
+A:03,K-11,2025-Q1,load,12,kW,P,print
+B:04,K-11,2025-Q1,load,13*,kW,P,copy
+A:05,S-02,2025-Q1,load,0,kW,P,print
+A:06,E-09,2025-Q1,load,&lt;0.25,kW,P,html
+A:07,E-10,2025-Q1,load,âˆ’999,kW,P,legacy
+A:08,E-11,2025-Q1,load,4†,kW,P,unknown
+A:09,E-12,2025-Q1,load,Â 1.50,kW,P,legacy
+A:10,E-13,2025-Q1,load,88,kW,X,print
+A:11,E-14,2025-Q1,load,,kW,P,print
+A:12,E-15,2025-Q1,load,0.070†,MW,P,print

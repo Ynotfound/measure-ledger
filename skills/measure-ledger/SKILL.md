@@ -1,6 +1,6 @@
 ---
 name: measure-ledger
-description: 用于按数据字典、指标单位和质控工单清洗一张或多张科研汇总表，可将宽表展开并按原格复核。区分零与缺测，识别跨表重复和冲突，保留原值、逐格来源、换算证据并复核报告。Use for audited cleaning of published wide or long numerical tables, especially mixed units, censored readings and conflicting copies.
+description: 按数据字典和质控工单清洗科研汇总表，处理缺失、异常、重复、单位换算与有依据的转录故障。跨表追踪原格、复查修复影响并核对交付 JSON。Use for audited cleaning of published numerical tables and verifying the resulting data against the source.
 ---
 
 # Measure Ledger · 科研表格清洗
@@ -25,9 +25,10 @@ python3 -B "$S/scripts/contract.py" inspect /input/case.json
 
 | 实际材料 | 优先操作 |
 | --- | --- |
+| 需要返回每条原记录、按已知证据恢复错码或脚注、检查修复影响，或要核对导出后的 JSON | 使用 [转录与交付检查](references/transcript.md)。按表形给 `transcript.py` 提供长表字典或宽表计划。没有可证实的修复就省略 `--repairs`。`cells.json` 保留每个测量位置的去向，`audit/clean.json` 只收可用值 |
 | 每行一个观测 | 先核对键和规则，运行 `ledger.py`。若需跨文件判重，统一列约定再合并，并保留文件标识和原位置 |
 | 一行有多个单值测量，或多张表需要一起去重 | 先用 `wide.py inspect A=原表.csv B=补表.json` 核对字段和空白，按[宽表指南](references/wide.md)建立本次计划。运行 `wide.py run plan.json 新目录 A=原表.csv B=补表.json`。用 `cells.jsonl` 交叉核对原格和去向，按 `columns.json` 复核分母 |
-| 嵌套材料、复合格、表头多级、需裁定来源或纠正已证实的存储故障 | 在工作区保留本次可执行的读取、拆分和裁决脚本。按[映射与复核](references/mapping.md)给每个分量独立坐标，再使用兼容的步骤 |
+| 嵌套材料、复合格、表头多级、需裁定来源或自定义存储修复 | 在工作区保留本次可执行的读取、拆分和裁决脚本。按[映射与复核](references/mapping.md)给每个分量独立坐标，再使用兼容的步骤 |
 
 先把一个正常值、一个缺失值和一个边界情形从原文追到最终交付字段，逐项核对字典和工单，材料中没有的情形如实注明。随后在全量上执行，勿把核查用的小样当成全量。证据能确定存储或编码错误时，按要求记录原始文本、修复依据、可逆操作和结果。不唯一时保留原文及未决原因。
 
@@ -47,6 +48,15 @@ python3 -B "$S/scripts/demo.py"
 python3 -B "$S/scripts/demo_wide.py"
 python3 -B "$S/scripts/ledger.py" run "$S/assets/grid.csv" "$S/assets/grid.rules.json" audit-example
 python3 -B "$S/scripts/ledger.py" check audit-example --table "$S/assets/grid.csv" --rules "$S/assets/grid.rules.json"
+```
+
+若一次转录修复会改变同一主键下的可用记录，必须从原表重做整组判断。只修改出错那行会漏掉其它表中本来有效、现在有冲突的值。先对照 `changes.json` 和 `impact.json`，再检查 `cells.json` 的 `prior`、`representative` 与实际交付。满足[映射要求](references/transcript.md)时，下面是仅按示例路径演示的入口。
+
+```sh
+python3 -B "$S/scripts/transcript.py" run long rules.json stage main=source.csv --repairs repairs.json
+python3 -B "$S/scripts/transcript.py" check long rules.json stage main=source.csv --repairs repairs.json
+# 按实际要求生成 result.json 并写明交付字段映射后运行
+python3 -B "$S/scripts/delivery.py" stage/cells.json result.json delivery-map.json
 ```
 
 处理真实任务时替换两个输入和新建的输出目录。按 [规则格式和字段说明](references/rules.md) 写本次配置，不沿用示例数值。工单与默认逻辑不同，优先按工单写适配代码，仍可用 `measure.parse_number`、`measure.render` 和 `contract.coverage`。不要为迁就脚本改动原要求。
