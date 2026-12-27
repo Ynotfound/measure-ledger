@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "case_id": "port-key-demo",
+  "identity": [
+    "side",
+    "cycle"
+  ],
+  "columns": {},
+  "aliases": {
+    "side": {
+      "P2": "North"
+    }
+  },
+  "missing": [
+    "",
+    "not stated"
+  ],
+  "metrics": {
+    "flux": {
+      "target": "W/m²",
+      "places": 1,
+      "min": "0",
+      "units": {
+        "W/m²": {
+          "factor": "1"
+        },
+        "kW/m²": {
+          "factor": "1000"
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "file": "ports.csv",
+      "numbers": "point"
+    }
+  ]
+}

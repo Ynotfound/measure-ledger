@@ -111,6 +111,15 @@ python -B tests/compare_excerpt_tables.py
 
 打开 `coating-example/report.html` 搜 C04，核对表头、行号、重复号和两个有理数。[原表索引](skills/excerpt-check/assets/table-index.json)没有填写任何待查数值。29 条自造摘录中，6 条本应待核的记录在只按位置和单位清洗时进了统计表。独立读取原表后，6 条都被隔离。[交付映射](skills/excerpt-check/references/evidence.md#交付表)还能按现有字段名准备和复核结果行。
 
+### 两个查询都返回 6 行，为什么还要查？
+
+[测点示例](skills/excerpt-check/references/scope.md)只改了 P2 的别名，6 条保留、2 条副本和 3 条待核都没变。A03 仍是副本，却从 A01 指向了 A02。B01 进入保留表，C02 离开。下面的导出故意用重复的 C01 顶掉 B01，预期退出码为 3。打开 `delta.html` 查看。只需 Python 3.10 以上版本。
+
+```sh
+python -B skills/excerpt-check/scripts/scope_check.py skills/excerpt-check/assets/ports-draft.json skills/excerpt-check/assets/ports-current.json delta.json --preview delta.html --export skills/excerpt-check/assets/ports-query.csv
+python -B tests/scale_excerpt_scope.py
+```
+
 ## 128 条读数，究竟有多少个独立样本？
 
 同一台设备的 8 条技术读数共用一套硬件。把它们当成 8 台设备会让均值差看起来比实际更精确。[Unit of Analysis](skills/unit-of-analysis/SKILL.md) 把读数、设备和比较逐级对齐。这个自造例子里两种算法使用相同的 128 条有效读数。

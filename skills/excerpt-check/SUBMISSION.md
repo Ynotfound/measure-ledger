@@ -60,7 +60,30 @@ python -B scripts/handoff.py assets/table-plan.json rows.json assets/table-hando
 
 在仓库根目录运行 `python -B tests/compare_excerpt_tables.py` 复算上表，运行 `python -B tests/scale_excerpt_tables.py` 生成另一组数据。后者对 2,000 次合成测量各生成一条正确摘录、一条误差被舍入掩盖的摘录和一条等价副本。按整数构造的独立参考逐行检查，6,000 条中三类各 2,000 条，CSV 与 JSON 统计表都只含有效读数。
 
-文献工具有 111 项测试通过，包括 [35 项新增验证](https://github.com/Ynotfound/measure-ledger/blob/main/tests/test_excerpt_tables.py) 与76 项既有回归测试。检查涵盖 256 组有理数换算、240 段随机温度与原句位置、原表行列置换、列标改变、双重单位冲突、文件边界、回填错误与证据定位。相同输入在 Windows 和 Linux 生成的两套十文件报告与 29 行映射数组分别逐字节一致。原有 19 行示例的十个产物与本次修订前相同。
+前两版的 111 项文献测试包括 [35 项新增验证](https://github.com/Ynotfound/measure-ledger/blob/main/tests/test_excerpt_tables.py) 与 76 项既有回归测试。检查涵盖 256 组有理数换算、240 段随机温度与原句位置、原表行列置换、列标改变、双重单位冲突、文件边界、回填错误与证据定位。相同输入在 Windows 和 Linux 生成的两套十文件报告与 29 行映射数组分别逐字节一致。原有 19 行示例的十个产物与本次修订前相同。
+
+### 同样的总数，换了哪些实验？
+
+重复抽取往往进入 SQL 查询或人工筛选。遇到同名测点和独立重复，先在保留行上逐项省略实验条件，找出会撞在一起的观测。再对固定材料重算两版规则，按文件和记录号对齐。最后用实际查询核实每个位置都恰好出现一次。见[复现步骤、算法与边界](references/scope.md)。
+
+```sh
+python -B scripts/scope_check.py assets/table-plan.json assets/table-plan.json key.json --preview key.html
+python -B scripts/scope_check.py assets/ports-draft.json assets/ports-current.json delta.json --preview delta.html --export assets/ports-query.csv
+```
+
+第一条返回 0。涂层原表中，省略重复号将使 3 对保留记录取到相同的键。C02 与 C07 数值相同，C05 与 C08 的差别被显示精度掩盖。读数都相同也不能直接认作同一次实验。
+
+第二条特意提供错误的查询，返回 3。虚构的 11 行热通量摘录只改了 P2 的别名。两版都有 6 条保留、2 条副本、3 条待核。9 条记录的同组关系改变。A03 仍是副本，代表却从 A01 变成 A02。B01 和 C02 都没有修改本行解读，前者加入保留表，后者退出。查询又把 C01 重复了一次，漏掉 B01。未提供独立原文，别名是否正确需要另行核查。
+
+[扩大复核](https://github.com/Ynotfound/measure-ledger/blob/main/tests/scale_excerpt_scope.py)先独立构造 3,072 条合成摘录及两版预期处置，再核对 6,144 个结果。随后分别检查三个均有 1,536 行的导出。
+
+| 查询 | 仅看行数发现异常 | 核对位置、编号及重数 |
+| --- | --- | --- |
+| 逆序的正确结果 | 否 | 全部匹配 |
+| 仍使用旧规则 | 否 | 混入 512 行，遗漏 512 行 |
+| 模拟联表重复 | 否 | 重复 512 行，遗漏 512 行 |
+
+在完整仓库运行 `python -B tests/scale_excerpt_scope.py` 即可复算。[本轮新增测试](https://github.com/Ynotfound/measure-ledger/blob/main/tests/test_excerpt_scope.py)用逐对枚举核对交叉计数，还覆盖 50,000 条的大组、重复编号、同键不同来源、查询错配、报告节选与复核。
 
 上述结果只反映自造材料。没有使用官方固定案例或预写正式答案，没有据此推断相对平台基础 Agent 的收益。原文的真实性、OCR、校准、实验等价性及论文之间的科学冲突仍要由材料和领域判断决定。
 

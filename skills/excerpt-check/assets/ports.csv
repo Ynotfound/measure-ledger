@@ -1,0 +1,12 @@
+id,paper,place,side,cycle,metric,value,unit
+A01,Mock-F,T4.a,North,01,flux,0.720,kW/m²
+A02,Mock-F,T4.a,South,01,flux,720,W/m²
+A03,Mock-F,T4.a,P2,01,flux,720,W/m²
+B01,Mock-F,T4.b,North,01,flux,340,W/m²
+B02,Mock-F,T4.b,South,01,flux,0.640,kW/m²
+B03,Mock-F,T4.b,P2,01,flux,640,W/m²
+C01,Mock-F,T4.c,North,01,flux,570,W/m²
+C02,Mock-F,T4.c,South,01,flux,310,W/m²
+C03,Mock-F,T4.c,P2,01,flux,570,W/m²
+D01,Mock-F,T4.d,North,02,flux,0,W/m²
+D02,Mock-F,T4.d,South,02,flux,not stated,W/m²
