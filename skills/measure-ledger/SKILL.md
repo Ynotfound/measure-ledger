@@ -1,6 +1,6 @@
 ---
 name: measure-ledger
-description: 按数据字典和质控工单清洗科研汇总表，处理缺失、异常、重复、单位换算与有依据的转录故障。跨表追踪原格、复查修复影响并核对交付 JSON。Use for audited cleaning of published numerical tables and verifying the resulting data against the source.
+description: 按数据字典和质控工单清洗科研汇总表，处理缺失、异常、重复、单位换算、复合汇总格与有依据的转录故障。跨表追踪原格、复查修复影响并核对交付 JSON。Use for audited cleaning of published numerical tables and verifying the resulting data against the source.
 ---
 
 # Measure Ledger · 科研表格清洗
@@ -25,10 +25,11 @@ python3 -B "$S/scripts/contract.py" inspect /input/case.json
 
 | 实际材料 | 优先操作 |
 | --- | --- |
-| 需要返回每条原记录、按已知证据恢复错码或脚注、检查修复影响，或要核对导出后的 JSON | 使用 [转录与交付检查](references/transcript.md)。按表形给 `transcript.py` 提供长表字典或宽表计划。没有可证实的修复就省略 `--repairs`。`cells.json` 保留每个测量位置的去向，`audit/clean.json` 只收可用值 |
+| 同一格记录中心和区间、加减离散量或计数与百分比，且要求保留整条版本 | 先看[同格分量核对](references/bundles.md)。在单表明确单位、数字布局和分母后，用 `bundles.py run 原表.csv 计划.json 新目录`，再用同样参数将 `run` 换成 `check`。切勿从不同副本各选一部分拼成新观测 |
+| 单值表需要返回每条原记录、按已知证据恢复错码或脚注、检查修复影响，或要核对导出后的 JSON | 使用 [转录与交付检查](references/transcript.md)。按表形给 `transcript.py` 提供长表字典或宽表计划。没有可证实的修复就省略 `--repairs`。`cells.json` 保留每个测量位置的去向，`audit/clean.json` 只收可用值 |
 | 每行一个观测 | 先核对键和规则，运行 `ledger.py`。若需跨文件判重，统一列约定再合并，并保留文件标识和原位置 |
 | 一行有多个单值测量，或多张表需要一起去重 | 先用 `wide.py inspect A=原表.csv B=补表.json` 核对字段和空白，按[宽表指南](references/wide.md)建立本次计划。运行 `wide.py run plan.json 新目录 A=原表.csv B=补表.json`。用 `cells.jsonl` 交叉核对原格和去向，按 `columns.json` 复核分母 |
-| 嵌套材料、复合格、表头多级、需裁定来源或自定义存储修复 | 在工作区保留本次可执行的读取、拆分和裁决脚本。按[映射与复核](references/mapping.md)给每个分量独立坐标，再使用兼容的步骤 |
+| 嵌套材料、其他复合格、表头多级、需裁定来源或自定义存储修复 | 在工作区保留本次可执行的读取、拆分和裁决脚本。按[映射与复核](references/mapping.md)给每个分量独立坐标，再使用兼容的步骤 |
 
 先把一个正常值、一个缺失值和一个边界情形从原文追到最终交付字段，逐项核对字典和工单，材料中没有的情形如实注明。随后在全量上执行，勿把核查用的小样当成全量。证据能确定存储或编码错误时，按要求记录原始文本、修复依据、可逆操作和结果。不唯一时保留原文及未决原因。
 

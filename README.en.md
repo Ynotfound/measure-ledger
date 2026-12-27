@@ -11,6 +11,17 @@ Which of these two readings can you safely collapse into one?
 
 Measure Ledger is an offline Python library and a [skill for AI assistants](skills/measure-ledger/SKILL.md). It helps reconcile numerical tables from published reports with their codebooks. It keeps zeros, missing values, censored readings, unit errors and disputed copies distinct. The included instructions for agents are in Chinese.
 
+## Would you publish a value that appears in neither source?
+
+Two copies of a station report give `4 [3, NA]` and `NA [3, 5]`. Taking the first available value in each column would create `4 [3, 5]`. The [compound cell audit](skills/measure-ledger/references/bundles.md) keeps the source version, column and character range for each component. It checks interval order, scales differences separately from temperatures and uses the original denominator when checking rounded percentages.
+
+```sh
+python -B skills/measure-ledger/scripts/demo_bundles.py
+python -B tests/scale_bundles.py
+```
+
+The first command edits an endpoint in a temporary copy to test whether replay catches it. The second checks 5,120 synthetic records against independently generated decisions and exact values.
+
 ## Run the experiment
 
 From the repository root with Python 3.10 or later, run this command. No packages, accounts or model calls are needed.

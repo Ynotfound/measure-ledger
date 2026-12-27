@@ -1,0 +1,95 @@
+{
+  "table": {
+    "keys": [
+      "station",
+      "period"
+    ],
+    "metric": "measure",
+    "source": "id",
+    "value": "reading",
+    "unit": "unit",
+    "flag": "qc",
+    "aliases": {
+      "t": "temp"
+    },
+    "missing": {
+      "NA": "not reported"
+    },
+    "flags": {
+      "ok": "pass",
+      "check": "warn",
+      "bad": "exclude"
+    },
+    "basis": "Fictional survey, audit key and QC legend R4. Each row is a complete report version.",
+    "metrics": {
+      "shift": {
+        "target": "mm",
+        "units": {
+          "cm": "10"
+        },
+        "places": 1
+      },
+      "temp": {
+        "target": "C",
+        "units": {
+          "F": [
+            "5/9",
+            "-160/9"
+          ]
+        },
+        "lower": "-60",
+        "upper": "65",
+        "places": 1
+      },
+      "pass": {
+        "target": "count",
+        "integer": true,
+        "lower": 0
+      },
+      "drift": {
+        "target": "mm",
+        "decimal": ","
+      },
+      "rain": {
+        "target": "mm",
+        "units": {
+          "cm": "10"
+        },
+        "lower": 0
+      }
+    }
+  },
+  "layouts": {
+    "shift": {
+      "kind": "interval",
+      "brackets": "[]",
+      "separator": ",",
+      "contains": true,
+      "basis": "R4 section A. Median with minimum and maximum. Both limits include the median."
+    },
+    "temp": {
+      "kind": "spread",
+      "separator": "±",
+      "basis": "R4 section B. Average and standard deviation. Limits refer to the average."
+    },
+    "pass": {
+      "kind": "share",
+      "brackets": "()",
+      "denominator": "total",
+      "places": 1,
+      "rounding": "half_even",
+      "basis": "R4 section C. Count and percent of the row total, one decimal, ties to even."
+    },
+    "drift": {
+      "kind": "interval",
+      "brackets": "()",
+      "separator": ";",
+      "contains": true,
+      "basis": "R4 annex D. Median with minimum and maximum. Decimal comma."
+    },
+    "rain": {
+      "kind": "single",
+      "basis": "R4 section E. Total precipitation per station and period."
+    }
+  }
+}
