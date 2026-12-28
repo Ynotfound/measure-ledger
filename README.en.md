@@ -11,6 +11,17 @@ Which of these two readings can you safely collapse into one?
 
 Measure Ledger is an offline Python library and a [skill for AI assistants](skills/measure-ledger/SKILL.md). It helps reconcile numerical tables from published reports with their codebooks. It keeps zeros, missing values, censored readings, unit errors and disputed copies distinct. The included instructions for agents are in Chinese.
 
+## Can two distinct readings become one during import?
+
+The JSON numbers `100.0000000000000000001` and `100.0000000000000000002` both round to 100.0 in binary64. [Source view](skills/measure-ledger/references/sourceview.md) keeps the original number tokens and traces each result back to its JSON Pointer. It accepts named records and matrices with a separate header array. Supply an explicit field map and a fresh output directory.
+
+```sh
+python -B skills/measure-ledger/scripts/demo_sourceview.py --example sample
+python -B tests/scale_sourceview.py
+```
+
+Open `sample/view/observations.jsonl` to follow a duplicate back to the retained source. The stress test deliberately includes 300 pairs that collapse under float parsing and 300 values just above a limit. The expected decisions come from how the 3,600 synthetic records were constructed.
+
 ## Would you publish a value that appears in neither source?
 
 Two copies of a station report give `4 [3, NA]` and `NA [3, 5]`. Taking the first available value in each column would create `4 [3, 5]`. The [compound cell audit](skills/measure-ledger/references/bundles.md) keeps the source version, column and character range for each component. It checks interval order, scales differences separately from temperatures and uses the original denominator when checking rounded percentages.

@@ -10,6 +10,17 @@
 | `620 kW` 带警告，`0.62 MW` 通过质控 | 同为 620 kW | 按示例规则保留无警告的记录，保留两处原文 |
 | `40.041 kW` 和 `40.042 kW` | 显示时都为 40.0 kW | 原数不同，标记冲突并等待复核 |
 
+## 读取时，两个不同的数字会合成一个吗
+
+在 JSON 里，`100.0000000000000000001` 和 `100.0000000000000000002` 可能在进入清洗前就被浮点读取器压成同一个数。[按文件路径取表](skills/measure-ledger/references/sourceview.md)保留数字的原始写法，把每条决定连回原件。试跑后，在 `sample/view/observations.jsonl` 里对照第二条的原位置和被保留记录的位置。
+
+```sh
+python -B skills/measure-ledger/scripts/demo_sourceview.py --example sample
+python -B tests/scale_sourceview.py
+```
+
+合成压力测试故意构造了 300 对这种冲突和 300 个贴近阈值的越界值。逐项核对 3,600 条观测，检查值、状态、原路径和保留依据。请用新的示例目录。
+
 ## 两份缺测记录能拼出完美数据吗
 
 两版简报分别写着 `4 [3, NA]` 和 `NA [3, 5]`。逐列取首个非空值，会拼出从未报告过的 `4 [3, 5]`。用[同格核对](skills/measure-ledger/references/bundles.md)从结果追到每个分量所在的原文位置，找出这种误拼。演示也会检查计数相同但分母不同的百分比，以及需分别换算的温度和温差。
