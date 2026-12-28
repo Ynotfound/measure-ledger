@@ -21,6 +21,8 @@ python -B tests/scale_sourceview.py
 
 合成压力测试故意构造了 300 对这种冲突和 300 个贴近阈值的越界值。逐项核对 3,600 条观测，检查值、状态、原路径和保留依据。请用新的示例目录。
 
+如果一个对象里的同一字段出现两次，先运行 `python -B skills/measure-ledger/scripts/jsonkeys.py case.json`。[原件定位](skills/measure-ledger/references/jsonkeys.md)会列出两处键的行、列和字节下标。默认隐藏字段名和值。支持按行检查 JSONL，遇到重复时退出码为 1，原件保持不变。
+
 ## 两份缺测记录能拼出完美数据吗
 
 两版简报分别写着 `4 [3, NA]` 和 `NA [3, 5]`。逐列取首个非空值，会拼出从未报告过的 `4 [3, 5]`。用[同格核对](skills/measure-ledger/references/bundles.md)从结果追到每个分量所在的原文位置，找出这种误拼。演示也会检查计数相同但分母不同的百分比，以及需分别换算的温度和温差。

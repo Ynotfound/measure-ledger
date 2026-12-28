@@ -22,6 +22,8 @@ python -B tests/scale_sourceview.py
 
 Open `sample/view/observations.jsonl` to follow a duplicate back to the retained source. The stress test deliberately includes 300 pairs that collapse under float parsing and 300 values just above a limit. The expected decisions come from how the 3,600 synthetic records were constructed.
 
+Repeated member names can silently replace an earlier reading. Run `python -B skills/measure-ledger/scripts/jsonkeys.py case.json` on the original file. [The locator](skills/measure-ledger/references/jsonkeys.md) gives both opening quotes by line, column and byte offset. Names and values stay hidden by default. Use `--jsonl` for one record per line or `--show-paths` to include member names. Exit codes are 0 for no repeats, 1 for repeats and 2 for invalid or unreadable input.
+
 ## Would you publish a value that appears in neither source?
 
 Two copies of a station report give `4 [3, NA]` and `NA [3, 5]`. Taking the first available value in each column would create `4 [3, 5]`. The [compound cell audit](skills/measure-ledger/references/bundles.md) keeps the source version, column and character range for each component. It checks interval order, scales differences separately from temperatures and uses the original denominator when checking rounded percentages.

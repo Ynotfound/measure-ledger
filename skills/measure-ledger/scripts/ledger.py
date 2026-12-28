@@ -19,7 +19,7 @@ from measure import InputError, VERSION, identity, reconcile, require
 def no_repeats(pairs):
     out = {}
     for k, v in pairs:
-        require(k not in out, "duplicate key in JSON")
+        require(k not in out, "duplicate key in JSON. Locate both positions with jsonkeys.py on the original file.")
         out[k] = v
     return out
 

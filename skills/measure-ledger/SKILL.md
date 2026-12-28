@@ -29,6 +29,7 @@ python3 -B "$S/scripts/contract.py" inspect /input/case.json
 | 单值表需要返回每条原记录、按已知证据恢复错码或脚注、检查修复影响，或要核对导出后的 JSON | 使用 [转录与交付检查](references/transcript.md)。按表形给 `transcript.py` 提供长表字典或宽表计划。没有可证实的修复就省略 `--repairs`。`cells.json` 保留每个测量位置的去向，`audit/clean.json` 只收可用值 |
 | 每行一个观测 | 先核对键和规则，运行 `ledger.py`。若需跨文件判重，统一列约定再合并，并保留文件标识和原位置 |
 | 一行有多个单值测量，或多张表需要一起去重 | 先用 `wide.py inspect A=原表.csv B=补表.json` 核对字段和空白，按[宽表指南](references/wide.md)建立本次计划。运行 `wide.py run plan.json 新目录 A=原表.csv B=补表.json`。用 `cells.jsonl` 交叉核对原格和去向，按 `columns.json` 复核分母 |
+| 原始 JSON 同一个对象内字段重名 | 用 [jsonkeys.py](references/jsonkeys.md) 在原文件定位首次及重复出现的行列。默认隐藏路径，保留两处证据，先确认来源再修正。跨行测量判重另用观测主键 |
 | JSON 文档中有明确的对象数组或表头加矩阵 | 先按[原文件路径取表](references/sourceview.md)逐行核对字段类型，保留数字原文。用 `sourceview.py run long case.json bindings.json rules.json 新目录` 一次运行取表、清洗和回读。已直接生成转录证据，宽表用 `wide`。另查未映射字段、缺项和代表记录的原路径 |
 | 其他嵌套材料、复合格、表头多级、需裁定来源或自定义存储修复 | 在工作区保留本次可执行的读取、拆分和裁决脚本。按[映射与复核](references/mapping.md)给每个分量独立坐标，再使用兼容的步骤 |
 
